@@ -1,0 +1,2537 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Orientační přehled úředních desek a dalších zdrojů, které se mohou týkat MČ Praha – Dolní Počernice.">
+<meta name="theme-color" content="#f4f7f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1614" media="(prefers-color-scheme: dark)">
+<title>Radar Dolní Počernice</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231d5c50'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e2efeb' stroke-width='2'/%3E%3Cpath d='M16 16 L27 9' stroke='%23e2efeb' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='12.5' r='2.2' fill='%23ff8d71'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Jeden sloupec jako výpis úřední desky – řádky oddělené linkou, vlevo datum/lhůta, vpravo obsah. */
+:root {
+  --paper: #f4f7f6; --surface: #ffffff; --ink: #16221e; --muted: #56665f; --line: #d5dfdb;
+  --accent: #1d5c50; --accent-soft: #e2efeb;
+  --stamp: #b03a22; --stamp-soft: #fbe9e4; --warn: #94600a; --warn-soft: #fbf1dc; --ok: #2d7347;
+  --bar: rgba(244, 247, 246, 0.88);
+  --f-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #0f1614; --surface: #16201d; --ink: #e2ebe8; --muted: #98a9a2; --line: #2a3733;
+  --accent: #74c4b1; --accent-soft: #1b2f2a;
+  --stamp: #ff8d71; --stamp-soft: #3a1f19; --warn: #e6b65a; --warn-soft: #33290f; --ok: #82cc9b;
+  --bar: rgba(15, 22, 20, 0.88);
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #0f1614; --surface: #16201d; --ink: #e2ebe8; --muted: #98a9a2; --line: #2a3733;
+  --accent: #74c4b1; --accent-soft: #1b2f2a;
+  --stamp: #ff8d71; --stamp-soft: #3a1f19; --warn: #e6b65a; --warn-soft: #33290f; --ok: #82cc9b;
+  --bar: rgba(15, 22, 20, 0.88);
+  color-scheme: dark }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 64px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 var(--f-body); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.mono { font-family: var(--f-mono); font-size: 0.86em; font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -48px; z-index: 20; padding: 8px 12px; background: var(--accent);
+  color: var(--paper); border-radius: 3px; }
+.skip:focus { top: 8px; }
+
+/* horní lišta */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bar); border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.bar-in { max-width: 920px; margin: 0 auto; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+  display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: space-between; }
+.brand { font: 750 16px/1.2 var(--f-display); color: var(--ink); text-decoration: none; letter-spacing: 0.01em; }
+.brand span { color: var(--accent); }
+.status { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; font-size: 13px; color: var(--muted); }
+.status .next b { color: var(--ink); font-weight: 600; }
+.srccount { color: var(--muted); text-decoration: none; }
+.fresh { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); text-decoration: none; }
+.fresh i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+.fresh.warn i { background: var(--warn); }
+.fresh.bad i { background: var(--stamp); }
+
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 32px; }
+.intro { display: grid; gap: 14px; }
+.eyebrow { font: 600 12px/1 var(--f-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 750 clamp(30px, 6vw, 44px)/1.05 var(--f-display); letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+.lede { margin: 0; max-width: 62ch; color: var(--muted); }
+.disclaimer { margin: 0; max-width: 70ch; padding: 10px 12px; border-left: 3px solid var(--warn);
+  background: var(--warn-soft); font-size: 13.5px; border-radius: 0 3px 3px 0; }
+.sources { display: flex; flex-wrap: wrap; gap: 6px; }
+.src { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--surface); font-size: 12.5px; }
+.src i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.src.bad i { background: var(--stamp); }
+.src.bad { border-color: var(--stamp); }
+.src.off { color: var(--muted); border-style: dashed; }
+.src.off i { background: transparent; border: 1.5px solid var(--muted); width: 6px; height: 6px; }
+.srclabel { font-size: 12.5px; color: var(--muted); align-self: center; margin-right: 2px; }
+
+.banners { display: grid; gap: 8px; }
+.banners:not(:has(> :not([hidden]))) { display: none; }  /* bez upozornění žádná prázdná mezera */
+.count:empty { display: none; }
+.banner { margin: 0; padding: 10px 12px; border-radius: 3px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; }
+.banner.warn { border-color: var(--warn); background: var(--warn-soft); }
+.banner.warn::before { content: "⚠ "; color: var(--warn); font-weight: 600; }
+.banner.info::before { content: "ℹ "; color: var(--accent); font-weight: 600; }
+
+/* nejbližší lhůty */
+.upcoming { display: grid; gap: 10px; padding: 16px; border: 1.5px solid var(--stamp); border-radius: 4px; background: var(--surface); }
+.upcoming h2 { margin: 0; font: 600 18px/1.2 var(--f-display); }
+.upcoming ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.upcoming li { display: grid; grid-template-columns: 82px 92px minmax(0, 1fr) auto; gap: 10px; align-items: baseline;
+  padding: 8px 0; border-top: 1px solid var(--line); }
+.upcoming li:first-child { border-top: 0; }
+.upcoming .d { font: 500 14px var(--f-mono); font-variant-numeric: tabular-nums; }
+.upcoming .left { font-size: 13px; color: var(--muted); }
+.upcoming li.hot .left, .upcoming li.hot .d { color: var(--stamp); font-weight: 600; }
+.upcoming li.soon .left { color: var(--warn); font-weight: 600; }
+.upcoming .t { overflow-wrap: anywhere; }
+.upcoming .hint { margin: 0; font-size: 12.5px; color: var(--muted); }
+button.ics { font: 500 12.5px var(--f-body); color: var(--accent); background: transparent; border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px 10px; cursor: pointer; white-space: nowrap; }
+button.ics:hover { border-color: var(--accent); }
+
+/* filtry */
+.filters { display: grid; gap: 10px; min-width: 0; }
+.ic { width: 1.1em; height: 1.1em; flex: none; vertical-align: -0.18em; fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.search input { width: 100%; font: 15px var(--f-body); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 4px; padding: 9px 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 13px var(--f-body); color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; cursor: pointer; }
+.chip .ic { color: var(--accent); }
+.chip[aria-pressed="true"] .ic { color: var(--paper); }
+.chip b { font: 600 12px var(--f-mono); color: var(--stamp); margin-left: 3px; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.chip[aria-pressed="true"] b { color: var(--paper); }
+.chip.reset { color: var(--muted); border-style: dashed; }
+.count { margin: 0; font-size: 13px; color: var(--muted); min-height: 1.2em; }
+
+nav.toc { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 12px 0; border-block: 1px solid var(--line); font-size: 14px; }
+nav.toc a { text-decoration: none; color: var(--ink); }
+nav.toc a b { font: 600 15px var(--f-mono); color: var(--accent); margin-right: 4px; font-variant-numeric: tabular-nums; }
+nav.toc a.hot b { color: var(--stamp); }
+
+section.list { display: grid; gap: 0; }
+section.list > h2 { font: 600 20px/1.2 var(--f-display); margin: 0 0 4px; display: flex; gap: 10px; align-items: baseline; }
+section.list > h2 small, .lowwrap > summary small { font: 400 13px var(--f-body); color: var(--muted); }
+p.hint { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; max-width: 70ch; }
+.empty { padding: 14px 0; color: var(--muted); border-top: 1px solid var(--line); font-style: italic; }
+.nomatch { display: none; }
+
+.row { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+.when { display: grid; gap: 6px; align-content: start; font-size: 12.5px; color: var(--muted); }
+.when .d { font: 500 13px var(--f-mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.stamp { display: grid; gap: 2px; padding: 6px 8px; border: 1.5px solid var(--accent); border-radius: 3px;
+  background: var(--accent-soft); color: var(--accent); }
+.stamp .k { font: 600 10.5px var(--f-body); letter-spacing: 0.08em; text-transform: uppercase; }
+.stamp .d { color: inherit; font-weight: 600; }
+.stamp.hot { border-color: var(--stamp); background: var(--stamp-soft); color: var(--stamp); }
+.stamp.soon { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+.stamp.past { border-style: dashed; opacity: 0.75; border-color: var(--muted); background: transparent; color: var(--muted); }
+.stamp.verify { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+.body { display: grid; gap: 8px; min-width: 0; }
+.title { font: 600 16px/1.35 var(--f-body); margin: 0; text-wrap: pretty; overflow-wrap: anywhere; }
+.title a { color: var(--ink); text-decoration-color: var(--line); }
+.title a:hover { text-decoration-color: var(--accent); }
+.badge { display: inline-block; vertical-align: 2px; margin-right: 6px; padding: 1px 6px; border-radius: 3px;
+  font: 700 10.5px/1.4 var(--f-body); letter-spacing: 0.06em; background: var(--stamp); color: var(--paper); }
+.summary { margin: 0; max-width: 68ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; }
+.tag { padding: 1px 8px; border-radius: 3px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.tag.rel-vysoká { background: var(--stamp-soft); color: var(--stamp); }
+.tag.rel-střední { background: var(--warn-soft); color: var(--warn); }
+.tag.plain { background: transparent; border: 1px solid var(--line); color: var(--muted); font-weight: 400; }
+.tag.cat { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); }
+.tag.cat .ic { color: var(--accent); }
+.upcoming .t .ic { color: var(--accent); margin-right: 6px; }
+.tag.human { background: transparent; border: 1px solid var(--ok); color: var(--ok); }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--muted); }
+details.more { font-size: 13.5px; }
+details.more summary { cursor: pointer; color: var(--accent); width: fit-content; }
+details.more .inner { display: grid; gap: 8px; padding: 8px 0 2px 12px; border-left: 2px solid var(--line); margin-top: 6px; }
+details.more dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 0; }
+details.more dt { color: var(--muted); }
+details.more dd { margin: 0; overflow-wrap: anywhere; }
+blockquote { margin: 4px 0 0; padding: 6px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; font-style: italic; }
+ul.docs, ul.others { margin: 0; padding-left: 18px; }
+.lowwrap > summary { cursor: pointer; font: 600 20px/1.2 var(--f-display); list-style-position: inside; }
+.lowwrap[open] > summary { margin-bottom: 10px; }
+
+.srclist h3 { font: 600 13px var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 18px 0 4px; }
+.srclist ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.srclist li { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.srclist li > i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-top: 7px; }
+.srclist li.bad > i { background: var(--stamp); }
+.srclist li.off > i, .srclist ul.notyet li > i { background: transparent; border: 1.5px solid var(--muted); width: 5px; height: 5px; }
+.srclist .sname { font-weight: 600; }
+.srclist .sdesc { font-size: 13.5px; color: var(--muted); max-width: 70ch; }
+.srclist .err { color: var(--stamp); }
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 8px; max-width: 75ch; }
+footer p { margin: 0; }
+footer strong { color: var(--ink); }
+
+@media (max-width: 560px) {
+  .wrap { gap: 24px; padding-block: 20px 48px; }
+  .srccount { display: none; }
+  .sources .src:not(.bad):not(.off) { display: none; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+  nav.toc { gap: 4px 14px; font-size: 13.5px; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .when { grid-auto-flow: column; justify-content: start; align-items: center; gap: 10px; }
+  .upcoming li { grid-template-columns: auto auto minmax(0, 1fr); }
+  .upcoming .t { grid-column: 1 / -1; }
+  .upcoming button.ics { grid-column: 1 / -1; justify-self: start; }
+}
+@media print {
+  .bar, .filters, nav.toc, button.ics, .skip { display: none !important; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .wrap { max-width: none; padding: 0; gap: 18px; }
+  .row { break-inside: avoid; }
+  a { color: inherit; }
+}
+</style>
+</head>
+
+
+
+
+
+<body data-generated="2026-12-18T11:39:29+01:00" data-next-update="2026-12-21T09:20:00+01:00">
+<svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+  <symbol id="ic-stavba" viewBox="0 0 24 24"><path d="M4 21h10"/><path d="M7 21V4h13"/><path d="M7 8l4-4"/><path d="M17 4v4"/><rect x="15" y="8" width="4" height="3"/></symbol>
+  <symbol id="ic-plan" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14"/><path d="M15 6v14"/></symbol>
+  <symbol id="ic-doprava" viewBox="0 0 24 24"><path d="M10 3h4l5 16H5z"/><path d="M8 10h8"/><path d="M6.5 15h11"/><path d="M3 21h18"/></symbol>
+  <symbol id="ic-priroda" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 20 4c-1 10-6 15-15 15z"/><path d="M5 19l8-8"/></symbol>
+  <symbol id="ic-majetek" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="ic-akce" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></symbol>
+  <symbol id="ic-jine" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6"/><path d="M9 16h6"/></symbol>
+</svg>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">Radar <span>Dolní Počernice</span></a>
+    <div class="status">
+      <a class="fresh warn" id="fresh" href="#zdroje">
+        <i aria-hidden="true"></i><span>Aktualizováno <span id="fresh-when">18. 12. 2026 11:39</span></span>
+      </a>
+      <span class="next">Další aktualizace <b>v pondělí 21. 12.</b> ráno</span>
+      <a class="srccount" href="#zdroje">14/15 zdrojů v pořádku</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="intro">
+    <span class="eyebrow">Úřední desky v okolí · MČ Praha – Dolní Počernice</span>
+    <h1>Radar Dolní Počernice</h1>
+    <p class="lede">Co se v posledních 14 dnech objevilo na úředních deskách, v IS EIA, v usneseních hl. m. Prahy, ve výlukách MHD, u vodáren a ve zprávách sousedních městských částí a může se týkat Dolních Počernic. Aktualizuje se v pondělí, ve středu a v pátek ráno.</p>
+    <p class="disclaimer" role="note"><strong>Orientační přehled – za správnost a úplnost informací neručíme.</strong> Rozhodující je vždy originální dokument na úřední desce. Shrnutí a odhady lhůt vytváří automaticky umělá inteligence a mohou obsahovat chyby.</p>
+    <div class="sources" aria-label="Sledované zdroje">
+      <a class="srclabel" href="#zdroje">Zdroje (16):</a>
+      <span class="src" title="MČ Praha 14 – stavební úřad pro Dolní Počernice: 109 položek (vše aktuálně vyvěšené)"><i></i>Praha 14</span>
+      <span class="src" title="Magistrát hl. m. Prahy: 872 položek (posledních 30 dní z archivu)"><i></i>MHMP</span>
+      <span class="src bad" title="Dopravní a energetický stavební úřad: nedostupné"><i></i>DESÚ <span class="mono">nedostupné</span></span>
+      <span class="src" title="PID – plánované výluky: 88 položek (poslední položky kanálu)"><i></i>PID výluky</span>
+      <span class="src" title="Rada hl. m. Prahy – usnesení: 21 položek (usnesení za 30 dní obsahující „Dolní Počernice“)"><i></i>Rada HMP</span>
+      <span class="src" title="IS EIA (CENIA): 14 položek (změny za 60 dní)"><i></i>EIA</span>
+      <span class="src" title="MČ Praha 20 – Horní Počernice: 174 položek (vše aktuálně vyvěšené)"><i></i>Praha 20</span>
+      <span class="src" title="TSK hl. m. Prahy – zprávy: 10 položek (poslední položky kanálu)"><i></i>TSK</span>
+      <span class="src" title="Zastupitelstvo hl. m. Prahy – usnesení: 5 položek (usnesení za 30 dní obsahující „Dolní Počernice“)"><i></i>Zastupitelstvo HMP</span>
+      <span class="src" title="Ministerstvo dopravy: 27 položek (posledních 30 dní z archivu)"><i></i>MD</span>
+      <span class="src" title="MČ Praha 21 – stavební úřad pro Běchovice: 25 položek (poslední položky kanálu)"><i></i>Praha 21</span>
+      <span class="src" title="MČ Praha – Běchovice: 6 položek (vše aktuálně vyvěšené)"><i></i>Běchovice</span>
+      <span class="src" title="Horní Počernice – aktuality: 20 položek (poslední položky kanálu)"><i></i>Praha 20 zprávy</span>
+      <span class="src" title="Běchovice – aktuality: 100 položek (poslední položky kanálu)"><i></i>Běchovice zprávy</span>
+      <span class="src" title="Pražské vodovody a kanalizace: 15 položek (poslední položky kanálu)"><i></i>PVK</span>
+      <span class="src off" title="MČ Praha 15 – stavební úřad pro Štěrboholy a Dubeč: z cloudových serverů zatím nedostupné"><i></i>Praha 15</span>
+    </div>
+  </section>
+
+  <div class="banners">
+    <p class="banner warn" id="stale" role="alert" hidden>Údaje nebyly aktualizovány od 18. 12. 2026 11:39 a mohou být neaktuální. Ověřte je přímo na úředních deskách.</p>
+<p class="banner warn" role="status">Nedaří se načíst zdroj: DESÚ (od 16. 12. 2026). Položky z něj mohou chybět.</p>  </div>
+
+  <section class="upcoming" aria-labelledby="upc-h">
+    <h2 id="upc-h">Nejbližší lhůty</h2>
+    <ol>
+      <li class="">
+        <span class="d">6. 1. 2027</span>
+        <span class="left" data-deadline="2027-01-06">za 19 dní</span>
+        <a class="t" href="#i-httpsdataprahaeuzdrojurednideska600000323MHMPAWO0A02023MHMP1"><svg class="ic" aria-hidden="true"><use href="#ic-priroda"/></svg>EIA - oznámení &#34;Navýšení kapacity zařízení pro nakládání s odpady Běchovice, parc. č. 1399/1, 1399/7 k. ú. Běchovice</a>
+        <button type="button" class="ics" data-date="2027-01-06" data-title="EIA - oznámení &#34;Navýšení kapacity zařízení pro nakládání s odpady Běchovice, parc. č. 1399/1, 1399/7 k. ú. Běchovice" data-url="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101TVZS5%231" data-note="do 06.01.2027.">Do kalendáře</button>
+      </li>
+      <li class="">
+        <span class="d">15. 1. 2027</span>
+        <span class="left" data-deadline="2027-01-15">za 28 dní</span>
+        <a class="t" href="#i-httpsdataprahaeuzdrojurednideska600000323MHMPAWO0A02023MHMP1"><svg class="ic" aria-hidden="true"><use href="#ic-stavba"/></svg>Rozhodnutí o povolení záměru Křižovatky ul. Broumarská x Rožmberská a ul. Broumarská x Českobrodská, SSZ 9.965</a>
+        <button type="button" class="ics" data-date="2027-01-15" data-title="Rozhodnutí o povolení záměru Křižovatky ul. Broumarská x Rožmberská a ul. Broumarská x Českobrodská, SSZ 9.965" data-url="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101WDS98%230" data-note="Proti tomuto rozhodnutí mohou účastníci řízení podat odvolání ve lhůtě 15 dnů ode dne jeho doručení">Do kalendáře</button>
+      </li>
+      <li class="">
+        <span class="d">15. 1. 2027</span>
+        <span class="left" data-deadline="2027-01-15">za 28 dní</span>
+        <a class="t" href="#i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47979"><svg class="ic" aria-hidden="true"><use href="#ic-stavba"/></svg>842,Rozhodnutí o povolení záměru Křiž. ul. Broum. x Rožmberská a ul. Broum. x Českobrodská,SSZ 9.965</a>
+        <button type="button" class="ics" data-date="2027-01-15" data-title="842,Rozhodnutí o povolení záměru Křiž. ul. Broum. x Rožmberská a ul. Broum. x Českobrodská,SSZ 9.965" data-url="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47979" data-note="Proti tomuto rozhodnutí mohou účastníci řízení podat odvolání ve lhůtě 15 dnů ode dne jeho doručení">Do kalendáře</button>
+      </li>
+    </ol>
+    <p class="hint">Lhůty jsou odhady z textu dokumentu. Před podáním je ověřte v originále.</p>
+  </section>
+
+  <div class="filters" role="search" id="obsah">
+    <label class="search"><span class="sr">Hledat</span><input type="search" id="q" placeholder="Hledat v názvech, shrnutích a zdrojích…" autocomplete="off"></label>
+    <div class="chips" role="group" aria-label="Filtry">
+<button type="button" class="chip" data-f="new" aria-pressed="false">Nové<b>2</b></button>      <button type="button" class="chip" data-f="dp" aria-pressed="false">Jen přímo DP</button>
+<button type="button" class="chip" data-cat="stavba" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-stavba"/></svg>stavba</button><button type="button" class="chip" data-cat="územní plán" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-plan"/></svg>územní plán</button><button type="button" class="chip" data-cat="doprava/uzavírka" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</button><button type="button" class="chip" data-cat="životní prostředí/EIA" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-priroda"/></svg>životní prostředí/EIA</button><button type="button" class="chip" data-cat="majetek" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-majetek"/></svg>majetek</button><button type="button" class="chip" data-cat="jiné" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-jine"/></svg>jiné</button>      <button type="button" class="chip reset" data-f="reset" hidden>Zrušit filtry</button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+
+  <nav class="toc" aria-label="Sekce">
+    <a href="#action" class="hot"><b>3</b>k vyjádření</a>
+    <a href="#dp"><b>5</b>přímo Dolní Počernice</a>
+    <a href="#okoli"><b>7</b>okolí a infrastruktura</a>
+    <a href="#eia"><b>0</b>EIA</a>
+    <a href="#low"><b>55</b>nízká relevance</a>
+  </nav>
+
+  <section class="list" id="action">
+  <h2>Vyžaduje vyjádření <small>3</small></h2>
+<p class="hint">Seřazeno podle lhůty. Lhůty jsou odhady z textu dokumentu; před podáním je ověřte v originále.</p><article class="row" id="i-httpsdataprahaeuzdrojurednideska600000323MHMPAWO0A02023MHMP1" data-cat="životní prostředí/EIA">
+  <div class="when">
+      <div class="stamp">
+    <span class="k">Lhůta (odhad)</span>
+    <span class="d mono">6. 1. 2027</span>
+    <span class="left" data-deadline="2027-01-06">za 19 dní</span>
+  </div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">7. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101TVZS5%231" target="_blank" rel="noopener">EIA - oznámení &#34;Navýšení kapacity zařízení pro nakládání s odpady Běchovice, parc. č. 1399/1, 1399/7 k. ú. Běchovice</a></h3>
+<p class="summary">MHMP zveřejnil oznámení o navýšení kapacity zařízení pro úpravu a využití odpadů na pozemcích parc. č. 1399/1 a 1399/7 v sousedních Běchovicích (PHA1301). Záměr podléhá zjišťovacímu řízení EIA; informace neuvádí konkrétní dopady na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-střední">střední relevance</span><span class="tag">vyjádřit se</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-priroda"/></svg>životní prostředí/EIA</span>    </div>
+    <div class="meta">
+      <span>MHMP</span>
+<span class="mono">č. j. MHMP 1259071/2026</span><span>na desce do 6. 1. 2027</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>do 06.01.2027.</blockquote></div>
+<div><span class="muted">Jak je odhad spočítán:</span> pevné datum uvedené v dokumentu: 6. 1. 2027</div>        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Odbor ochrany prostředí</dd><dt>Proč zachyceno</dt><dd>Běchovice</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101TVZS5%231/6000003%23MHMPAWO0A020%23MHMP101TVZS5/MHMP_informace.pdf" target="_blank" rel="noopener">MHMP_informace.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-eiaPHA1301MonDec07162427CET2026" data-cat="životní prostředí/EIA">
+  <div class="when">
+      <div class="stamp verify"><span class="k">Lhůtu ověřit</span><span>v dokumentu</span></div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">7. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://portal.cenia.cz/eiasea/detail/EIA_PHA1301?lang=cs" target="_blank" rel="noopener">EIA PHA1301: Navýšení kapacity zařízení pro nakládání s odpady Běchovice, parc. č. 1399/1, 1399/7 k. ú. Běchovice – Oznámení</a></h3>
+<p class="summary">V IS EIA bylo zveřejněno oznámení o navýšení kapacity zařízení pro nakládání s odpady na parcelách 1399/1 a 1399/7 v sousedních Běchovicích. Záznam neuvádí přímý dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-střední">střední relevance</span><span class="tag">vyjádřit se</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-priroda"/></svg>životní prostředí/EIA</span>    </div>
+    <div class="meta">
+      <span>EIA</span>
+<span class="mono">č. j. PHA1301</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>Termín pro zaslání vyjádření: Wed Jan 06 00:00:00 CET 2027</blockquote></div>
+<div class="muted">údaj o lhůtě v citaci nesedí – ověřte ji v dokumentu</div>        <dl>
+          <dt>Zdroj</dt><dd>IS EIA (CENIA)</dd>
+<dt>Agenda</dt><dd>IS EIA – Magistrát hlavního města Prahy</dd><dt>Proč zachyceno</dt><dd>Běchovice</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-eiaPHA1301MonDec07163117CET2026" data-cat="životní prostředí/EIA">
+  <div class="when">
+      <div class="stamp verify"><span class="k">Lhůtu ověřit</span><span>v dokumentu</span></div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">7. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://portal.cenia.cz/eiasea/detail/EIA_PHA1301?lang=cs" target="_blank" rel="noopener">EIA PHA1301: Navýšení kapacity zařízení pro nakládání s odpady Běchovice, parc. č. 1399/1, 1399/7 k. ú. Běchovice – Oznámení</a></h3>
+<p class="summary">V IS EIA bylo zveřejněno oznámení o navýšení kapacity zařízení pro nakládání s odpady na parcelách 1399/1 a 1399/7 v sousedních Běchovicích. Pro Dolní Počernice má smysl prověřit možné dopady na dopravu a životní prostředí; přímý dopad z dostupného textu nevyplývá.</p>    <div class="tags">
+<span class="tag rel-střední">střední relevance</span><span class="tag">vyjádřit se</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-priroda"/></svg>životní prostředí/EIA</span>    </div>
+    <div class="meta">
+      <span>EIA</span>
+<span class="mono">č. j. PHA1301</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>Termín pro zaslání vyjádření: Wed Jan 06 00:00:00 CET 2027</blockquote></div>
+<div class="muted">údaj o lhůtě v citaci nesedí – ověřte ji v dokumentu</div>        <dl>
+          <dt>Zdroj</dt><dd>IS EIA (CENIA)</dd>
+<dt>Agenda</dt><dd>IS EIA – Magistrát hlavního města Prahy</dd><dt>Proč zachyceno</dt><dd>Běchovice</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<div class="empty nomatch">Filtru tu nic neodpovídá.</div></section>
+
+  <section class="list" id="dp">
+  <h2>Přímo Dolní Počernice <small>5</small></h2>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47995" data-cat="životní prostředí/EIA" data-new="1" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">17. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><span class="badge">NOVÉ</span><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47995" target="_blank" rel="noopener">845, JES - PARTER DOLNÍ POČERNICE - REVITALIZACE NÁVSI STARÁ OBEC</a></h3>
+<p class="summary">Odbor životního prostředí Prahy 14 vydal souhlasné jednotné environmentální stanovisko bez podmínek k revitalizaci návsi Stará obec, jejímž investorem je MČ Praha – Dolní Počernice. Záměr zahrnuje sjednocení dlažby, úpravu přechodu v Bakurinově ulici a přesun parkovacích stání před vjezdem k úřadu; stanovisko není stavebním povolením.</p>    <div class="tags">
+<span class="tag rel-vysoká">vysoká relevance</span><span class="tag">sledovat</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-priroda"/></svg>životní prostředí/EIA</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/212436/OHS/TZ 845/2026</span><span>na desce do 4. 1. 2027</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru životního prostředí</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice, ul. Bakurinova, ul. Stará obec</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru životního prostředí“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47996" target="_blank" rel="noopener">845_JES_-_PARTER_DOLNI_POCERNICE_-_REVITALIZACE_NAVSI_STARA_OBEC.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-rhmp20262735" data-cat="životní prostředí/EIA" data-new="1" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">14. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><span class="badge">NOVÉ</span><a href="https://praha.eu/archiv-usneseni-rady-hmp" target="_blank" rel="noopener">Usnesení Rady HMP č. 2735/2026: k návrhu na navýšení rozpočtu vlastního hlavního města Prahy v roce 2026 o poskytnutý transfer ze státního rozpočtu z Agentury ochrany přírody a krajiny ČR určený pro MČ HMP a poskytnutí účelové neinvestiční dotace MČ Praha - Dolní Počernice</a></h3>
+<p class="summary">Rada hl. m. Prahy schválila účelovou neinvestiční dotaci 1 111 296 Kč z Operačního programu Životní prostředí na studii systému sídelní zeleně v Dolních Počernicích. Městská část je konečným příjemcem dotace a realizátorem studie.</p>    <div class="tags">
+<span class="tag rel-vysoká">vysoká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-priroda"/></svg>životní prostředí/EIA</span>    </div>
+    <div class="meta">
+      <span>Rada HMP</span>
+    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Rada hl. m. Prahy – usnesení</dd>
+<dt>Agenda</dt><dd>Usnesení Rady HMP</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice</dd><dt>Kontrola vždy</dt><dd>agenda „Usnesení Rady HMP“ (Rada HMP) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47905" data-cat="doprava/uzavírka" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">7. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47905" target="_blank" rel="noopener">826,Opatření obecné povahy - stanovení přechodné úpravy provozu v ul. Národních hrdinů a Dercsenyiho</a></h3>
+<p class="summary">Praha 14 stanovila přechodné dopravní značení v ulicích Národních hrdinů a Dercsenyiho v Dolních Počernicích kvůli zařízení staveniště pro obnovu povrchu ulice Národních hrdinů. Instalace je stanovena na 7.–8. 12. 2026, opatření však podle poučení nabývá účinnosti až pátým dnem po vyvěšení.</p>    <div class="tags">
+<span class="tag rel-vysoká">vysoká relevance</span><span class="tag">sledovat</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/206058/OHS/TZ 826/2026</span><span>na desce do 23. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru dopravy</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice, ul. Dercsenyiho, ul. Národních hrdinů, Běchovice, Počernický rybník</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru dopravy“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47906" target="_blank" rel="noopener">826_Opatreni_obecne_povahy_-_stanoveni_prechodne_upravy_provozu_v_ul._Narodnich_hrdinu_a_Dercsenyiho.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-rhmp20262665" data-cat="jiné" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">7. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://praha.eu/archiv-usneseni-rady-hmp" target="_blank" rel="noopener">Usnesení Rady HMP č. 2665/2026: k návrhu na využití finančních prostředků fondu investic a rezervního fondu u příspěvkových organizací zřizovaných hlavním městem Prahou v roce 2026, k návrhu na odpis nedobytných pohledávek u příspěvkových organizací v působnosti odboru školství, mládeže a sportu MHMP a k návrhu na úpravu limitu prostředků na platy a počtu zaměstnanců v kap. 0416</a></h3>
+<p class="summary">Rada HMP vzala na vědomí odpis nedobytných příspěvků na péči z let 2017–2023 ve výši 358 865,24 Kč u dětského domova na adrese Národních hrdinů 1 v Dolních Počernicích. Náklady na odpis pokryje dětský domov z vlastních zdrojů roku 2026; usnesení městské části neukládá žádný úkol.</p>    <div class="tags">
+<span class="tag rel-vysoká">vysoká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-jine"/></svg>jiné</span>    </div>
+    <div class="meta">
+      <span>Rada HMP</span>
+    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Rada hl. m. Prahy – usnesení</dd>
+<dt>Agenda</dt><dd>Usnesení Rady HMP</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice, ul. Národních hrdinů</dd><dt>Kontrola vždy</dt><dd>agenda „Usnesení Rady HMP“ (Rada HMP) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsdataprahaeuzdrojurednideska600000323MHMPAWO0A02023MHMP1" data-cat="majetek" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">3. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101SJ9VL%230" target="_blank" rel="noopener">Dražba opakovaná povinný LACHIM INVEST a.s k.ú. Dolní Počernice</a></h3>
+<p class="summary">Opakovaná dražba se týká majetku v k. ú. Dolní Počernice; jako povinný je uvedena společnost LACHIM INVEST a.s. (posouzeno podle názvu).</p>    <div class="tags">
+<span class="tag rel-vysoká">vysoká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-majetek"/></svg>majetek</span>    </div>
+    <div class="meta">
+      <span>MHMP</span>
+<span class="mono">č. j. MHMP 1245062/2026</span><span>na desce do 21. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Odbor majetkových agend</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol (jen podle názvu)</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101SJ9VL%230/6000003%23MHMPAWO0A020%23MHMP101SJ9VL/2504163170.pdf" target="_blank" rel="noopener">2504163170.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<div class="empty nomatch">Filtru tu nic neodpovídá.</div></section>
+
+  <section class="list" id="okoli">
+  <h2>Okolí a infrastruktura <small>7</small></h2>
+<p class="hint">Kyje, Hostavice, Černý Most, Horní Počernice, Běchovice, Štěrboholy, Dubeč, D0, D11 a hlavní silnice.</p><article class="row" id="i-httpsdataprahaeuzdrojurednideska600000323MHMPAWO0A02023MHMP1" data-cat="stavba">
+  <div class="when">
+      <div class="stamp">
+    <span class="k">Lhůta (odhad)</span>
+    <span class="d mono">15. 1. 2027</span>
+    <span class="left" data-deadline="2027-01-15">za 28 dní</span>
+  </div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">16. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101WDS98%230" target="_blank" rel="noopener">Rozhodnutí o povolení záměru Křižovatky ul. Broumarská x Rožmberská a ul. Broumarská x Českobrodská, SSZ 9.965</a></h3>
+<p class="summary">MHMP povolil pouze novou světelnou signalizaci na křižovatce Broumarská × Rožmberská v Kyjích, nikoli úpravy obou křižovatek uvedených v názvu rozhodnutí. Pro Dolní Počernice je záměr relevantní kvůli napojení signalizace na řízení provozu v koridoru Českobrodské; stavba neleží na jejich území.</p>    <div class="tags">
+<span class="tag rel-střední">střední relevance</span><span class="tag">sledovat</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-stavba"/></svg>stavba</span>    </div>
+    <div class="meta">
+      <span>MHMP</span>
+<span class="mono">č. j. MHMP 1237677/2026</span><span>na desce do 4. 1. 2027</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>Proti tomuto rozhodnutí mohou účastníci řízení podat odvolání ve lhůtě 15 dnů ode dne jeho doručení</blockquote></div>
+<div><span class="muted">Jak je odhad spočítán:</span> vyvěšeno 16. 12. → doručeno 31. 12. (15. den) → +15 dní = 15. 1. 2027</div>        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Odbor pozemních komunikací a drah</dd><dt>Proč zachyceno</dt><dd>Českobrodská, Kyje, Černý Most, Běchovice, Metropolitní plán</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101WDS98%230/6000003%23MHMPAWO0A020%23MHMP101WDS98/SSZ+9.965+Broumarsk%C3%A1+-+Ro%C5%BEumbersk%C3%A1.pdf" target="_blank" rel="noopener">SSZ 9.965 Broumarská - Rožumberská.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47979" data-cat="stavba">
+  <div class="when">
+      <div class="stamp">
+    <span class="k">Lhůta (odhad)</span>
+    <span class="d mono">15. 1. 2027</span>
+    <span class="left" data-deadline="2027-01-15">za 28 dní</span>
+  </div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">16. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47979" target="_blank" rel="noopener">842,Rozhodnutí o povolení záměru Křiž. ul. Broum. x Rožmberská a ul. Broum. x Českobrodská,SSZ 9.965</a></h3>
+<p class="summary">Magistrát povolil nové semafory na křižovatce Broumarská–Rožmberská v Kyjích, které budou zapojeny do koordinace provozu na Českobrodské. Pro Dolní Počernice je záměr relevantní kvůli návaznosti na tento dopravní koridor, stavba však na jejich území nezasahuje.</p>    <div class="tags">
+<span class="tag rel-střední">střední relevance</span><span class="tag">sledovat</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-stavba"/></svg>stavba</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. MHMP 1237677/2026</span><span>na desce do 4. 1. 2027</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>Proti tomuto rozhodnutí mohou účastníci řízení podat odvolání ve lhůtě 15 dnů ode dne jeho doručení</blockquote></div>
+<div><span class="muted">Jak je odhad spočítán:</span> vyvěšeno 16. 12. → doručeno 31. 12. (15. den) → +15 dní = 15. 1. 2027</div>        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení Magistrátu hlavního města Prahy</dd><dt>Proč zachyceno</dt><dd>Českobrodská, Kyje, Běchovice, Metropolitní plán</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47980" target="_blank" rel="noopener">SSZ_9.965_Broumarska_-_Rozumberska.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47902" data-cat="životní prostředí/EIA">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">7. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47902" target="_blank" rel="noopener">825, JES - Stavba č. 0211 Lipnická - Ocelkova</a></h3>
+<p class="summary">Praha 14 vydala souhlasné jednotné environmentální stanovisko ke změně Z1 stavby Lipnická–Ocelkova v Kyjích a Hloubětíně s podmínkami pro kácení a náhradní výsadbu v Kyjích. Záměr nezasahuje na území Dolních Počernic, ale napojuje novou komunikaci na Chlumeckou, proto má smysl sledovat navazující povolování.</p>    <div class="tags">
+<span class="tag rel-střední">střední relevance</span><span class="tag">sledovat</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-priroda"/></svg>životní prostředí/EIA</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/206057/OHS/TZ 825/2026</span><span>na desce do 23. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru životního prostředí</dd><dt>Proč zachyceno</dt><dd>Kyje, Chlumecká</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru životního prostředí“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47903" target="_blank" rel="noopener">825_JES_-_Stavba_c._0211_Lipnicka_-_Ocelkova.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpswwwpocerniceczeDeskaeDeskaDetailjspdetailId235239" data-cat="stavba">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">7. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://www.pocernice.cz/eDeska/eDeskaDetail.jsp?detailId=235239" target="_blank" rel="noopener">rozhodnutí - prodloužení platnosti rozhodnutí: Cyklo lávka přes D11, Praha 20, č. akce 2950171</a></h3>
+<p class="summary">Stavební úřad Prahy 20 prodloužil do 4. 1. 2029 platnost územního rozhodnutí pro cyklolávku přes D11 s napojením na ulici K Berance v Horních Počernicích. Pro Dolní Počernice je záměr relevantní kvůli koridoru D11, dokument však přímý dopad na jejich území neuvádí.</p>    <div class="tags">
+<span class="tag rel-střední">střední relevance</span><span class="tag">sledovat</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-stavba"/></svg>stavba</span>    </div>
+    <div class="meta">
+      <span>Praha 20</span>
+<span class="mono">č. j. MCP20 052528/2026/OVUR/Br</span><span>na desce do 22. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 20 – Horní Počernice</dd>
+<dt>Agenda</dt><dd>Jiná oznámení</dd><dt>Proč zachyceno</dt><dd>D11</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://www.pocernice.cz/eDeska/download.jsp?idPriloha=240260" target="_blank" rel="noopener">2026-036546.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsdataprahaeuzdrojurednideska600000323MHMPAWO0A02023MHMP1" data-cat="stavba">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">5. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101TBA1Z%230" target="_blank" rel="noopener">Dopravní a energetický stavební úřad Č.J.: DESU/111/038984/26 - VEŘEJNÁ VYHLÁŠKA - Rozhodnutí - povolení stavby: &#34;D0 Stavba 511, MUK Lipany- SSÚD Říčany - přístupová cesta&#34;</a></h3>
+<p class="summary">DESÚ povolil stavbu přístupové cesty mezi MÚK Lipany a SSÚD Říčany v rámci stavby D0 511. Jde o součást Pražského okruhu, ale přímý dopad na Dolní Počernice není z názvu zřejmý (posouzeno podle názvu).</p>    <div class="tags">
+<span class="tag rel-střední">střední relevance</span><span class="tag">sledovat</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-stavba"/></svg>stavba</span>    </div>
+    <div class="meta">
+      <span>MHMP</span>
+<span class="mono">č. j. MHMP 1254780/2026</span><span>na desce do 21. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Odbor služeb</dd><dt>Proč zachyceno</dt><dd>D0 / Pražský okruh</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol (jen podle názvu)</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101TBA1Z%230/6000003%23MHMPAWO0A020%23MHMP101TBA1Z/26-008003.pdf" target="_blank" rel="noopener">26-008003.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpswwwpocerniceczeDeskaeDeskaDetailjspdetailId235234" data-cat="stavba">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">3. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://www.pocernice.cz/eDeska/eDeskaDetail.jsp?detailId=235234" target="_blank" rel="noopener">rozhodnutí - ochranné pásmo záměru: Zahradní čtvrť Robotnice, Horní Počernice</a></h3>
+<p class="summary">Magistrát vydal územní rozhodnutí pro Zahradní čtvrť Robotnice s 227 bytovými jednotkami v Horních Počernicích a kanalizačním sběračem pod Pražským okruhem k Chlumecké na Černém Mostě. Záměr nezasahuje do Dolních Počernic, ale pro městskou část je relevantní koordinace výstavby se zkapacitněním D0 mezi Satalicemi a Běchovicemi.</p>    <div class="tags">
+<span class="tag rel-střední">střední relevance</span><span class="tag">sledovat</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-stavba"/></svg>stavba</span>    </div>
+    <div class="meta">
+      <span>Praha 20</span>
+<span class="mono">č. j. MCP20 052998/2026/OVUR/Vla</span><span>na desce do 5. 1. 2027</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 20 – Horní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení</dd><dt>Proč zachyceno</dt><dd>Černý Most, Běchovice, Horní Počernice, D0 / Pražský okruh, Chlumecká, Svépravice, Metropolitní plán</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://www.pocernice.cz/eDeska/download.jsp?idPriloha=240245" target="_blank" rel="noopener">2024-1345186.pdf</a>
+</li>
+          <li><a href="https://www.pocernice.cz/eDeska/download.jsp?idPriloha=240246" target="_blank" rel="noopener">Priloha_c._7_Robotnicenahradni_vysadba_2.pdf</a>
+</li>
+          <li><a href="https://www.pocernice.cz/eDeska/download.jsp?idPriloha=240247" target="_blank" rel="noopener">Priloha_c._6_Robotnicenahradni_vysadba_1.pdf</a>
+</li>
+          <li><a href="https://www.pocernice.cz/eDeska/download.jsp?idPriloha=240248" target="_blank" rel="noopener">Priloha_c._5_Robotnice_kaceni_porosty.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47851" data-cat="stavba">
+  <div class="when">
+      <div class="stamp verify"><span class="k">Lhůtu ověřit</span><span>v dokumentu</span></div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">1. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47851" target="_blank" rel="noopener">Rozhodnutí o společném povolení stavby SSZ 9.605 Českobrodská - Broumarská SO 198, SO 420.1</a></h3>
+<p class="summary">Magistrát povolil přestavbu světelné signalizace na křižovatce Českobrodská–Broumarská–Nedokončená v Kyjích a její připojení k distribuční síti. Stavba neleží v Dolních Počernicích, ale týká se Českobrodské, která je pro městskou část důležitým dopravním koridorem.</p>    <div class="tags">
+<span class="tag rel-střední">střední relevance</span><span class="tag">sledovat</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-stavba"/></svg>stavba</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. MHMP 1095399/2026</span><span>na desce do 17. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>Proti tomuto rozhodnutí může účastník podat odvolání ve lhůtě 15 dnů ode dne jeho oznámení</blockquote></div>
+<div><span class="muted">Jak je odhad spočítán:</span> lhůta 15 dní běží od doručení; z dokumentu není zřejmé, jak se doručuje</div>        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení Magistrátu hlavního města Prahy</dd><dt>Proč zachyceno</dt><dd>Českobrodská, Kyje, Běchovice, Metropolitní plán</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47852" target="_blank" rel="noopener">SSZ_9.605_Ceskobrodska_-_Broumarska.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<div class="empty nomatch">Filtru tu nic neodpovídá.</div></section>
+
+  <section class="list" id="eia">
+  <h2>EIA <small>0</small></h2>
+<p class="hint">Záměry v IS EIA s umístěním v Praze, které se dotýkají okolí.</p><div class="empty">Žádný záměr EIA v okolí.</div></section>
+
+
+  <details class="lowwrap list" id="low">
+    <summary>Nízká relevance a nerelevantní <small>55</small></summary>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47998" data-cat="životní prostředí/EIA" data-new="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">17. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><span class="badge">NOVÉ</span><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47998" target="_blank" rel="noopener">846, JES - Stavební úpravy spojené s výměnou výtahu</a></h3>
+<p class="summary">Odbor životního prostředí Prahy 14 vydal souhlasné jednotné environmentální stanovisko bez podmínek k výměně výtahu v domě ve Vašátkově ulici na Černém Mostě. Záměr nemá zjevný dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-priroda"/></svg>životní prostředí/EIA</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/212439/OHS/TZ 846/2026</span><span>na desce do 4. 1. 2027</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru životního prostředí</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru životního prostředí“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47999" target="_blank" rel="noopener">846_JES_-_Stavebni_upravy_spojene_s_vymenou_vytahu.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47982" data-cat="doprava/uzavírka">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">16. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47982" target="_blank" rel="noopener">843, Opatření obecné povahy - přechodné úpravy provozu v ul. Pelušková</a></h3>
+<p class="summary">Praha 14 stanovila od 22. 12. 2026 dočasný zákaz zastavení v Peluškové ulici v Kyjích, aby zajistila průjezd vozidel IZS a svozu odpadu. Opatření nemá zjevný dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/211191/OHS/TZ 843/2026</span><span>na desce do 4. 1. 2027</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru dopravy</dd><dt>Proč zachyceno</dt><dd>Kyje</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru dopravy“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47983" target="_blank" rel="noopener">843_Opatreni_obecne_povahy_-_prechodne_upravy_provozu_v_ul._Peluskova.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha21czeDeskaeDeskaDetailjspdetailId7464" data-cat="stavba">
+  <div class="when">
+      <div class="stamp">
+    <span class="k">Lhůta (odhad)</span>
+    <span class="d mono">20. 1. 2027</span>
+    <span class="left" data-deadline="2027-01-20">za 33 dní</span>
+  </div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">16. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha21.cz/eDeska/eDeskaDetail.jsp?detailId=7464" target="_blank" rel="noopener">vyrozumění o doplnění podkladů pro rozhodnutí - Nový chodník v ulici K železnici</a></h3>
+<p class="summary">Magistrát doplnil v odvolacím řízení k povolení nového chodníku v ulici K železnici v Běchovicích vyjádření dopravní policie a ÚMČ Praha 21; účastníci mají 20 dnů od doručení usnesení na vyjádření. Z dokumentu nevyplývá přímý dopad na Dolní Počernice ani jejich účast v řízení.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-stavba"/></svg>stavba</span>    </div>
+    <div class="meta">
+      <span>Praha 21</span>
+<span class="mono">č. j. MHMP 1280002/2026</span><span>na desce do 4. 1. 2027</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>do 20 dnů od doručení tohoto 
+usnesení</blockquote></div>
+<div><span class="muted">Jak je odhad spočítán:</span> vyvěšeno 16. 12. → doručeno 31. 12. (15. den) → +20 dní = 20. 1. 2027</div>        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 21 – stavební úřad pro Běchovice</dd>
+<dt>Agenda</dt><dd>Magistrát hl. m. Prahy</dd><dt>Proč zachyceno</dt><dd>Hostavice, Běchovice</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha21.cz/eDeska/download.jsp?idPriloha=9437" target="_blank" rel="noopener">příloha 1</a>
+</li>
+          <li><a href="https://edeska.praha21.cz/eDeska/download.jsp?idPriloha=9438" target="_blank" rel="noopener">příloha 2</a>
+</li>
+          <li><a href="https://edeska.praha21.cz/eDeska/download.jsp?idPriloha=9439" target="_blank" rel="noopener">příloha 3</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47985" data-cat="stavba" data-new="1">
+  <div class="when">
+      <div class="stamp">
+    <span class="k">Lhůta (odhad)</span>
+    <span class="d mono">15. 1. 2027</span>
+    <span class="left" data-deadline="2027-01-15">za 28 dní</span>
+  </div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">16. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><span class="badge">NOVÉ</span><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47985" target="_blank" rel="noopener">844, ROZHODNUTÍ - povolení stavby: Revitalizace lodžií a zateplení JV fasády BD Breitcetlova 881</a></h3>
+<p class="summary">Stavební úřad Prahy 14 povolil revitalizaci lodžií a zateplení jihovýchodní fasády bytového domu Breitcetlova 881 na Černém Mostě. Jde o místní stavební úpravy bez zjevného dopadu na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-stavba"/></svg>stavba</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/207553/OV/ZEMK</span><span>na desce do 4. 1. 2027</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>Proti tomuto rozhodnutí se lze odvolat do 15 dnů ode dne jeho oznámení</blockquote></div>
+<div><span class="muted">Jak je odhad spočítán:</span> vyvěšeno 16. 12. → doručeno 31. 12. (15. den) → +15 dní = 15. 1. 2027</div>        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru výstavby</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru výstavby“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47986" target="_blank" rel="noopener">Breitceitlova_-_stanovisko_-_kolektory.pdf</a>
+</li>
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47987" target="_blank" rel="noopener">26-153021.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpswwwpocerniceczeDeskaeDeskaDetailjspdetailId235243" data-cat="doprava/uzavírka" data-new="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">16. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><span class="badge">NOVÉ</span><a href="https://www.pocernice.cz/eDeska/eDeskaDetail.jsp?detailId=235243" target="_blank" rel="noopener">OOP-stanovení přechodné úpravy provozu: ZUK-ve správě TSK hl. m. Prahy</a></h3>
+<p class="summary">Praha 20 stanovila pro rok 2027 přechodné dopravní značení kvůli běžné údržbě ulic Ve Žlíbku, Božanovská, Bystrá, Bártlova (mezi Náchodskou a U Úlů), U Úlů a veřejně přístupných účelových komunikací ve správě TSK v Horních Počernicích. Příloha obsahuje vzorová schémata značení, nikoli termíny jednotlivých prací; přímý dopad na Dolní Počernice z dokumentu nevyplývá.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>Praha 20</span>
+<span class="mono">č. j. MCP20 055833/2026/OD/DJe</span><span>na desce do 4. 1. 2027</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 20 – Horní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení</dd><dt>Kontrola vždy</dt><dd>část příloh bez textové vrstvy (sken) nebo nestažená – prohledáno jen částečně</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://www.pocernice.cz/eDeska/download.jsp?idPriloha=240266" target="_blank" rel="noopener">priloha-dopravni_opatreni.pdf</a>
+<span class="muted">(sken bez textu)</span></li>
+          <li><a href="https://www.pocernice.cz/eDeska/download.jsp?idPriloha=240267" target="_blank" rel="noopener">2026-052578.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47968" data-cat="majetek">
+  <div class="when">
+      <div class="stamp verify"><span class="k">Lhůtu ověřit</span><span>v dokumentu</span></div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">15. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47968" target="_blank" rel="noopener">841, Záměr na prodej části pozemku parc. č. 2727/1, k.ú. Kyje</a></h3>
+<p class="summary">MČ Praha 14 zveřejnila záměr prodat 2 m² pozemku v Kyjích (nově parc. č. 2727/21) kvůli zateplení domu. Záměr nemá zjevný dopad na Dolní Počernice; datum konce lhůty je v textu nečitelné.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-majetek"/></svg>majetek</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/209801/OMUR/URVL 841/2026</span><span>na desce do 4. 1. 2027</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>do posledního dne zveřejnění záměru, tj. 31.4.W, do 13.00 hodin</blockquote></div>
+<div><span class="muted">Jak je odhad spočítán:</span> lhůta je v dokumentu vymezena jinak, než radar umí spočítat</div>        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru majetku a územního rozvoje</dd><dt>Proč zachyceno</dt><dd>Kyje</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47969" target="_blank" rel="noopener">zamer.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsdataprahaeuzdrojurednideska600000323MHMPAWO0A02023MHMP1" data-cat="stavba">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">14. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101TWE3C%230" target="_blank" rel="noopener">Odpověď na žádost o poskytnutí informací dle zákona č. 106/1999 Sb.- vyjádření k záměru Rezidenční areál „Kyjský mlýn&#34;.</a></h3>
+<p class="summary">MHMP v odpovědi na žádost o informace zveřejnil nezávazné vyjádření k areálu Kyjský mlýn s 57 byty u Rokytky v Kyjích; podle vyjádření územní plán umožňuje záměr povolit. Nejde o povolení stavby ani o výzvu k připomínkám a z textu nevyplývá přímý dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-stavba"/></svg>stavba</span>    </div>
+    <div class="meta">
+      <span>MHMP · MHMP</span>
+<span class="mono">č. j. MHMP 1244938/2026</span><span>na desce do 17. 12. 2032</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Odbor územního rozvoje</dd><dt>Proč zachyceno</dt><dd>Kyje, Rokytka</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101TWE3C%230/6000003%23MHMPAWO0A020%23MHMP101TWE3C/MHMP_1257589_anonymizovany.pdf" target="_blank" rel="noopener">MHMP_1257589_anonymizovany.pdf</a>
+</li>
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101TWE3C%230/6000003%23MHMPAWO0A020%23MHMP101VLPRW/MHMP_1244938_2026.pdf" target="_blank" rel="noopener">MHMP_1244938_2026.pdf</a>
+</li>
+        </ul>
+        <div><span class="muted">Stejný případ vyvěšen také:</span>
+          <ul class="others">
+<li>MHMP, 14. 12. 2026: <a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101VWD00%230" target="_blank" rel="noopener">Poskytnutí informace - Residenční areál Kyjský mlýn</a></li>          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-rhmp20262743" data-cat="jiné" data-new="1" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">14. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><span class="badge">NOVÉ</span><a href="https://praha.eu/archiv-usneseni-rady-hmp" target="_blank" rel="noopener">Usnesení Rady HMP č. 2743/2026: k návrhu na schválení rozpočtů příspěvkových organizací hlavního města Prahy na rok 2027 a střednědobých výhledů rozpočtu příspěvkových organizací hlavního města Prahy na roky 2028 a 2029</a></h3>
+<p class="summary">Rada HMP schválila rozpočty svých příspěvkových organizací na rok 2027 a výhledy na roky 2028–2029. U dětského domova na adrese Národních hrdinů 1 v Dolních Počernicích uvádí příloha k očekávanému plnění za rok 2026 výnosy 81,241 mil. Kč a náklady 80,992 mil. Kč; nejde o dotaci městské části.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-jine"/></svg>jiné</span>    </div>
+    <div class="meta">
+      <span>Rada HMP</span>
+    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Rada hl. m. Prahy – usnesení</dd>
+<dt>Agenda</dt><dd>Usnesení Rady HMP</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice, ul. Národních hrdinů</dd><dt>Kontrola vždy</dt><dd>agenda „Usnesení Rady HMP“ (Rada HMP) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-rhmp20262749" data-cat="jiné" data-new="1" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">14. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><span class="badge">NOVÉ</span><a href="https://praha.eu/archiv-usneseni-rady-hmp" target="_blank" rel="noopener">Usnesení Rady HMP č. 2749/2026: k úpravě rozpočtu vlastního hlavního města Prahy na rok 2026 a k úpravě ukazatelů rozpočtu na rok 2026 v kap. 0416 u škol a školských zařízení zřizovaných hlavním městem Prahou a u škol a školských zařízení zřizovaných městskými částmi hlavního města Prahy v souvislosti s 8. úpravou rozpočtu v roce 2026 zaslanou z MŠMT určenou pro regionální školství ve správě územních samosprávných celků</a></h3>
+<p class="summary">Rada HMP schválila plošnou úpravu rozpočtu škol a školských zařízení na rok 2026. U ZŠ Národních hrdinů v Dolních Počernicích se přesouvá 141 930 Kč z platů do ostatních osobních nákladů; celkový rozpočet školy ani ukazatel počtu zaměstnanců se nemění.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-jine"/></svg>jiné</span>    </div>
+    <div class="meta">
+      <span>Rada HMP</span>
+    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Rada hl. m. Prahy – usnesení</dd>
+<dt>Agenda</dt><dd>Usnesení Rady HMP</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice, Kyje, Černý Most, Horní Počernice, Běchovice, Štěrboholy, Dubeč</dd><dt>Kontrola vždy</dt><dd>agenda „Usnesení Rady HMP“ (Rada HMP) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-rhmp20262750" data-cat="jiné" data-new="1" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">14. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><span class="badge">NOVÉ</span><a href="https://praha.eu/archiv-usneseni-rady-hmp" target="_blank" rel="noopener">Usnesení Rady HMP č. 2750/2026: k úpravě rozpočtu vlastního hlavního města Prahy a k úpravě závazných ukazatelů rozpočtu na rok 2026 v kap. 0416 na základě &#34;Výkazu o změnách v poskytovaných podpůrných opatřeních a jejich finanční náročnosti R 44 - 99 k 30.11.2026&#34;</a></h3>
+<p class="summary">Rada HMP schválila plošnou úpravu rozpočtu škol na rok 2026 podle změn v poskytovaných podpůrných opatřeních. Základní škole v Dolních Počernicích se rozpočet zvyšuje o 2 980 Kč, z toho o 2 210 Kč na platy a o 770 Kč na zákonné odvody.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-jine"/></svg>jiné</span>    </div>
+    <div class="meta">
+      <span>Rada HMP</span>
+    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Rada hl. m. Prahy – usnesení</dd>
+<dt>Agenda</dt><dd>Usnesení Rady HMP</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice, Kyje, Černý Most, Horní Počernice, Běchovice, Dubeč</dd><dt>Kontrola vždy</dt><dd>agenda „Usnesení Rady HMP“ (Rada HMP) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-rhmp20262753" data-cat="jiné" data-new="1" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">14. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><span class="badge">NOVÉ</span><a href="https://praha.eu/archiv-usneseni-rady-hmp" target="_blank" rel="noopener">Usnesení Rady HMP č. 2753/2026: k přidělení účelového neinvestičního transferu ze státního rozpočtu na rok 2026 školám a školským zařízením kraje hlavní město Praha</a></h3>
+<p class="summary">Rada HMP schválila neinvestiční transfery na přímé náklady na vzdělávání v celé Praze za prosinec 2026. V Dolních Počernicích připadá 1 512 230 Kč základní škole, 588 095 Kč mateřské škole DUHA a 2 378 899 Kč dětskému domovu.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-jine"/></svg>jiné</span>    </div>
+    <div class="meta">
+      <span>Rada HMP</span>
+    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Rada hl. m. Prahy – usnesení</dd>
+<dt>Agenda</dt><dd>Usnesení Rady HMP</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice, ul. Svatoňovická, Hostavice, Kyje, Černý Most, Horní Počernice, Běchovice, Štěrboholy, Dubeč, ul. Národních hrdinů</dd><dt>Kontrola vždy</dt><dd>agenda „Usnesení Rady HMP“ (Rada HMP) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-rhmp20262816" data-cat="jiné" data-new="1" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">14. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><span class="badge">NOVÉ</span><a href="https://praha.eu/archiv-usneseni-rady-hmp" target="_blank" rel="noopener">Usnesení Rady HMP č. 2816/2026: k návrhu Plánu kontrol, přezkoumávání hospodaření a dalších činností odboru kontrolních činností MHMP na rok 2027</a></h3>
+<p class="summary">Rada HMP schválila plán kontrol na rok 2027, který mezi 50 městskými částmi uvádí i Prahu – Dolní Počernice pro závěrečné přezkoumání hospodaření za rok 2026. Usnesení nestanoví městské části lhůtu k vyjádření.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-jine"/></svg>jiné</span>    </div>
+    <div class="meta">
+      <span>Rada HMP</span>
+    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Rada hl. m. Prahy – usnesení</dd>
+<dt>Agenda</dt><dd>Usnesení Rady HMP</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice, Běchovice, Štěrboholy, Dubeč, Rokytka, ul. Národních hrdinů</dd><dt>Kontrola vždy</dt><dd>agenda „Usnesení Rady HMP“ (Rada HMP) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47949" data-cat="stavba">
+  <div class="when">
+      <div class="stamp">
+    <span class="k">Lhůta (odhad)</span>
+    <span class="d mono">11. 1. 2027</span>
+    <span class="left" data-deadline="2027-01-11">za 24 dní</span>
+  </div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">11. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47949" target="_blank" rel="noopener">837, Vyrozumění o zahájení řízení: SPORTOVNÍ CENTRUM MTV PADEL S UBYTOVACÍMI JEDNOTKAMI,</a></h3>
+<p class="summary">Stavební úřad Prahy 14 oznámil zahájení řízení o povolení padelové haly s ubytovacími jednotkami a související infrastrukturou v ulici Světská v Kyjích. Záměr leží mimo Dolní Počernice a z oznámení nevyplývá přímý dopad na jejich území.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-stavba"/></svg>stavba</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/208322/OV/PRIM</span><span>na desce do 28. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>do 
+15 dnů ode dne doručení vyrozumění.</blockquote></div>
+<div><span class="muted">Jak je odhad spočítán:</span> vyvěšeno 11. 12. → doručeno 26. 12. (15. den) → +15 dní = 10. 1. 2027 (neděle) → posun na pracovní den 11. 1. 2027</div>        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru výstavby</dd><dt>Proč zachyceno</dt><dd>Kyje</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru výstavby“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47950" target="_blank" rel="noopener">26-157341.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47952" data-cat="doprava/uzavírka">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">11. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47952" target="_blank" rel="noopener">839, Opatření obecné povahy - stanovení přechodné úpravy provozu v ul. Prelátská a Šimanovská</a></h3>
+<p class="summary">Praha 14 stanovila přechodné dopravní značení v ulicích Prelátská a Šimanovská v Kyjích od 12. do 19. prosince 2026 kvůli akci Živý Betlém. Jde o místní omezení v sousedních Kyjích bez zjevného dopadu na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/208818/OHS/TZ 839/2026</span><span>na desce do 28. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru dopravy</dd><dt>Proč zachyceno</dt><dd>Kyje</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru dopravy“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47953" target="_blank" rel="noopener">839_Opatreni_obecne_povahy_-_stanoveni_prechodne_upravy_provozu_v_ul._Prelatska_a_Simanovska.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47939" data-cat="doprava/uzavírka">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">10. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47939" target="_blank" rel="noopener">835, Opatření obecné povahy - přechodné úpravy provozu v ul. Broumarská a Netolická</a></h3>
+<p class="summary">Praha 14 stanovila dočasné dopravní značení v ulicích Broumarská a Netolického v Kyjích na období od 11. 12. 2026 do 28. 2. 2027 kvůli výstavbě bytových domů. Z dokumentu nevyplývá přímý dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/208301/OHS/TZ 635/2026</span><span>na desce do 28. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru dopravy</dd><dt>Proč zachyceno</dt><dd>Kyje</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru dopravy“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47940" target="_blank" rel="noopener">835_Opatreni_obecne_povahy_-_prechodne_upravy_provozu_v_ul._Broumarska_a_Netolicka.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47942" data-cat="stavba">
+  <div class="when">
+      <div class="stamp verify"><span class="k">Lhůtu ověřit</span><span>v dokumentu</span></div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">10. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47942" target="_blank" rel="noopener">836, Vyrozumění o zahájení řízení - stanoviska: Bytový dům Dvořišťská</a></h3>
+<p class="summary">Stavební úřad Prahy 14 oznámil zahájení řízení o povolení pětipodlažního bytového domu s 11 byty a 17 parkovacími stáními v ulici Dvořišťská v Kyjích. Záměr leží mimo Dolní Počernice a z dokumentu nevyplývá přímý dopad na městskou část.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-stavba"/></svg>stavba</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/208284/OV/BOLL</span><span>na desce do 29. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>do 
+10 dnů od doručení tohoto oznámení.</blockquote></div>
+<div><span class="muted">Jak je odhad spočítán:</span> lhůta 10 dní běží od doručení; z dokumentu není zřejmé, jak se doručuje</div>        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru výstavby</dd><dt>Proč zachyceno</dt><dd>Kyje</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru výstavby“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47943" target="_blank" rel="noopener">26-151425.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-zhmp202622" data-cat="jiné" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">10. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://praha.eu/schvalena-usneseni" target="_blank" rel="noopener">Usnesení Zastupitelstva HMP č. 2/2/2026: k návrhu na úpravu rozpočtu vlastního hl. m. Prahy na rok 2026 a poskytnutí účelových neinvestičních dotací městským částem hl. m. Prahy na zkoušky zvláštní odborné způsobilosti za období 1.7. - 31.10.2026</a></h3>
+<p class="summary">Zastupitelstvo HMP schválilo účelové neinvestiční dotace ve výši 1 036 874 Kč na přípravu a zkoušky zvláštní odborné způsobilosti úředníků městských částí za období od 1. 7. do 31. 10. 2026. U Dolních Počernic je v příloze uvedeno 0 Kč, takže městská část z této rozpočtové úpravy dotaci nedostane.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-jine"/></svg>jiné</span>    </div>
+    <div class="meta">
+      <span>Zastupitelstvo HMP</span>
+    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Zastupitelstvo hl. m. Prahy – usnesení</dd>
+<dt>Agenda</dt><dd>Usnesení Zastupitelstva HMP</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice, Běchovice, Štěrboholy, Dubeč</dd><dt>Kontrola vždy</dt><dd>agenda „Usnesení Zastupitelstva HMP“ (Zastupitelstvo HMP) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-zhmp2026213" data-cat="jiné" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">10. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://praha.eu/schvalena-usneseni" target="_blank" rel="noopener">Usnesení Zastupitelstva HMP č. 2/13/2026: k návrhu na úpravu rozpočtu vlastního hl.m. Prahy na rok 2026 a poskytnutí účelových dotací městským částem hl.m. Prahy obdržených jako výnos daně z hazardních her v období od 1.6.2026 do 30.11.2026</a></h3>
+<p class="summary">Zastupitelstvo HMP schválilo plošné rozdělení neinvestičních dotací z výnosu daně z technických her mezi městské části. Dolním Počernicím připadá 155 000 Kč: 77 500 Kč na sport a 77 500 Kč na kulturu, školství, zdravotnictví a sociální oblast.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-jine"/></svg>jiné</span>    </div>
+    <div class="meta">
+      <span>Zastupitelstvo HMP</span>
+    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Zastupitelstvo hl. m. Prahy – usnesení</dd>
+<dt>Agenda</dt><dd>Usnesení Zastupitelstva HMP</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice, Běchovice, Štěrboholy, Dubeč</dd><dt>Kontrola vždy</dt><dd>agenda „Usnesení Zastupitelstva HMP“ (Zastupitelstvo HMP) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-zhmp2026232" data-cat="majetek" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">10. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://praha.eu/schvalena-usneseni" target="_blank" rel="noopener">Usnesení Zastupitelstva HMP č. 2/32/2026: k návrhu obecně závazné vyhlášky hlavního města Prahy o aktualizaci cenové mapy stavebních pozemků na území hl. m. Prahy pro rok 2027</a></h3>
+<p class="summary">Zastupitelstvo hl. m. Prahy schválilo aktualizaci celopražské cenové mapy stavebních pozemků pro rok 2027. Mapa se vztahuje i na Dolní Počernice, ale text neuvádí konkrétní změny ocenění parcel v tomto katastru.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-majetek"/></svg>majetek</span>    </div>
+    <div class="meta">
+      <span>Zastupitelstvo HMP</span>
+    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Zastupitelstvo hl. m. Prahy – usnesení</dd>
+<dt>Agenda</dt><dd>Usnesení Zastupitelstva HMP</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice, Hostavice, Kyje, Černý Most, Horní Počernice, Běchovice, Štěrboholy, Dubeč, Metropolitní plán</dd><dt>Kontrola vždy</dt><dd>agenda „Usnesení Zastupitelstva HMP“ (Zastupitelstvo HMP) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-zhmp2026248" data-cat="jiné" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">10. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://praha.eu/schvalena-usneseni" target="_blank" rel="noopener">Usnesení Zastupitelstva HMP č. 2/48/2026: k 5. aktualizaci Střednědobého plánu rozvoje sociálních služeb na území hl.m. Prahy na období 2025-2027 (verze 1.5) a vydání Pověření/Dodatků Pověření k poskytování služby obecného hospodářského zájmu</a></h3>
+<p class="summary">Zastupitelstvo HMP schválilo aktualizaci plánu sociálních služeb s účinností od 1. 1. 2027. V přehledu kapacit je uveden domov pro osoby se zdravotním postižením Diakonie ČCE v Dolních Počernicích, ale z dostupného textu nevyplývá, zda se kapacita tohoto pracoviště mění.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-jine"/></svg>jiné</span>    </div>
+    <div class="meta">
+      <span>Zastupitelstvo HMP</span>
+    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Zastupitelstvo hl. m. Prahy – usnesení</dd>
+<dt>Agenda</dt><dd>Usnesení Zastupitelstva HMP</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice, Černý Most, Horní Počernice, Běchovice</dd><dt>Kontrola vždy</dt><dd>agenda „Usnesení Zastupitelstva HMP“ (Zastupitelstvo HMP) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47929" data-cat="doprava/uzavírka">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">9. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47929" target="_blank" rel="noopener">833, Opatření obecné povahy - přechodná úprava provozu vybrané místní komunikace II.,III.,IV. třídy</a></h3>
+<p class="summary">Praha 14 stanovila pro rok 2027 pravidla dočasného dopravního značení při údržbě a havarijních opravách na vybraných místních komunikacích II.–IV. třídy na svém území. Českobrodská a Chlumecká jsou výslovně vyňaty a dokument ani vzorová schémata neuvádějí konkrétní omezení s dopadem na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/207906/OHS/TZ 833/2026</span><span>na desce do 28. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru dopravy</dd><dt>Proč zachyceno</dt><dd>Českobrodská, Chlumecká</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru dopravy“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47930" target="_blank" rel="noopener">833_Opatreni_obecne_povahy_-_prechodna_uprava_provozu_na_vybranych_mistnich_komunikacich_II._III._IV._tridy_na_uzemi_MC_Praha_14.pdf</a>
+</li>
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47931" target="_blank" rel="noopener">833_priloha-dopravni_opatreni_TSK_2027.pdf</a>
+<span class="muted">(sken bez textu)</span></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpswwwpocerniceczeDeskaeDeskaDetailjspdetailId235240" data-cat="doprava/uzavírka">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">9. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://www.pocernice.cz/eDeska/eDeskaDetail.jsp?detailId=235240" target="_blank" rel="noopener">Vyvěšení na ÚD - OOP MHMP (zrušení DZ ul. Náchodská)</a></h3>
+<p class="summary">Magistrát vydal opatření k odstranění značky B 28 „Zákaz zastavení“ na Náchodské v Horních Počernicích ve směru z centra mezi ulicemi Ve Žlíbku a Plkovská, protože je v rozporu s vodorovným značením pro podélné stání. Změna nemá zjevný dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>Praha 20</span>
+<span class="mono">č. j. MCP20 054780/2026/OD/Vrb</span><span>na desce do 28. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 20 – Horní Počernice</dd>
+<dt>Agenda</dt><dd>Jiná oznámení</dd><dt>Kontrola vždy</dt><dd>část příloh bez textové vrstvy (sken) nebo nestažená – prohledáno jen částečně</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol (ze skenu přílohy)</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://www.pocernice.cz/eDeska/download.jsp?idPriloha=240261" target="_blank" rel="noopener">OOP_MHMP_-_ul._Nachodska.pdf</a>
+<span class="muted">(sken bez textu)</span></li>
+          <li><a href="https://www.pocernice.cz/eDeska/download.jsp?idPriloha=240262" target="_blank" rel="noopener">Situacni_plan_-_ul._Nachodska_DZ_B28_.pdf</a>
+<span class="muted">(sken bez textu)</span></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsdataprahaeuzdrojurednideska60000062362313602" data-cat="majetek">
+  <div class="when">
+      <div class="stamp verify"><span class="k">Lhůtu ověřit</span><span>v dokumentu</span></div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">8. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://eud.praha.eu/pub/deska/6000004/4/6000006%236%2313602" target="_blank" rel="noopener">pronájem části komunikace parc. č. 232/195 k.ú. Černý Most dle přílohy</a></h3>
+<p class="summary">Hlavní město Praha chce pronajmout 26 m² komunikace Kpt. Stránského na Černém Mostě pro pevný stánek. Záměr nemá zjevný dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-majetek"/></svg>majetek</span>    </div>
+    <div class="meta">
+      <span>MHMP</span>
+<span class="mono">č. j. 1/27/1250/046</span><span>na desce do 23. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>nejpozději do posledního dne zveřejnění</blockquote></div>
+<div><span class="muted">Jak je odhad spočítán:</span> lhůta je v dokumentu vymezena jinak, než radar umí spočítat</div>        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Technická správa komunikací</dd><dt>Proč zachyceno</dt><dd>Černý Most</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000006%236%2313602/6000006%236%2313542/1271250046.pdf" target="_blank" rel="noopener">příloha 1</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsdataprahaeuzdrojurednideska600000323MHMPAWO0A02023MHMP1" data-cat="doprava/uzavírka">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">8. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101U80MM%230" target="_blank" rel="noopener">Stanovení přechodné úpravy provozu, Náchodská</a></h3>
+<p class="summary">MHMP stanovil dočasné dopravní značení na Náchodské a komunikaci NN4157 v Horních Počernicích kvůli staveništnímu vjezdu a výjezdu pro bytové domy Náchodská 1859 a 1860. Značení se předpokládá od 16. 12. 2026 do 15. 12. 2027; z dokumentu nevyplývá přímý dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>MHMP</span>
+<span class="mono">č. j. MHMP 1248032/2026</span><span>na desce do 28. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Odbor pozemních komunikací a drah</dd><dt>Proč zachyceno</dt><dd>Horní Počernice</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101U80MM%230/6000003%23MHMPAWO0A020%23MHMP101U80MM/MHMPXPSCLY25.PDF" target="_blank" rel="noopener">MHMPXPSCLY25.PDF</a>
+</li>
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101U80MM%230/6000003%23MHMPAWO0A020%23MHMP101U80NH/N%C3%A1chodsk%C3%A1+x+NN4157+DIO.pdf" target="_blank" rel="noopener">Náchodská x NN4157 DIO.pdf</a>
+<span class="muted">(sken bez textu)</span></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47910" data-cat="doprava/uzavírka">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">8. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47910" target="_blank" rel="noopener">827, Opatření obecné povahy - stanovení přechodné úpravy provozu v ul. Bobkova</a></h3>
+<p class="summary">Praha 14 stanovila v ulici Bobková na Černém Mostě dopravní značení pro jedno vyhrazené parkovací místo pro vozidlo osoby s těžkým zdravotním postižením, a to do 30. 11. 2028. Opatření nemá zjevný dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/207064/OHS/TZ 827/2026</span><span>na desce do 28. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru dopravy</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru dopravy“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47911" target="_blank" rel="noopener">827_Opatreni_obecne_povahy_-_stanoveni_prechodne_upravy_provozu_v_ul._Bobkova.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47913" data-cat="doprava/uzavírka">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">8. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47913" target="_blank" rel="noopener">828, Opatření obecné povahy - stanovení přechodné úpravy provozu v ul. Mochovská</a></h3>
+<p class="summary">Praha 14 prodloužila do 30. 11. 2028 platnost dopravního značení pro jedno vyhrazené parkovací místo v Mochovské ulici na Černém Mostě. Opatření nemá zjevný dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/207065/OHS/TZ 828/2026</span><span>na desce do 28. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru dopravy</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru dopravy“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47914" target="_blank" rel="noopener">828_Opatreni_obecne_povahy_-_stanoveni_prechodne_upravy_provozu_v_ul._Mochovska.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47916" data-cat="doprava/uzavírka">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">8. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47916" target="_blank" rel="noopener">829, Opatření obecné povahy - stanovení přechodné úpravy provozu v ul. Dygrýnova</a></h3>
+<p class="summary">Praha 14 prodloužila do 31. 12. 2028 platnost dopravního značení vyhrazeného parkovacího místa v ulici Dygrýnova na Černém Mostě. Opatření nemá zjevný dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/207066/OHS/TZ 829/2026</span><span>na desce do 28. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru dopravy</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru dopravy“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47917" target="_blank" rel="noopener">829_Opatreni_obecne_povahy_-_stanoveni_prechodne_upravy_provozu_v_ul._Dygrynova.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47919" data-cat="doprava/uzavírka">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">8. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47919" target="_blank" rel="noopener">830, Opatření obecné povahy - stanovení přechodné úpravy provozu v ul. Pospíchalova</a></h3>
+<p class="summary">Praha 14 prodlužuje platnost značení vyhrazeného parkovacího místa v Pospíchalově ulici na Černém Mostě do 30. 11. 2028 a mění registrační značku vozidla uvedenou na dopravní značce. Opatření nemá zjevný dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/207067/OHS/TZ 830/2026</span><span>na desce do 28. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru dopravy</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru dopravy“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47920" target="_blank" rel="noopener">830_Opatreni_obecne_povahy_-_stanoveni_prechodne_upravy_provozu_v_ul._Pospichalova.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47922" data-cat="doprava/uzavírka">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">8. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47922" target="_blank" rel="noopener">831, Opatření obecné povahy - stanovení přechodné úpravy provozu v ul. Kpt. Stránského</a></h3>
+<p class="summary">Praha 14 stanovila v ulici Kpt. Stránského na Černém Mostě vyhrazené parkovací místo pro vozidlo osoby se zdravotním postižením do 30. 11. 2028. Opatření nemá zjevný dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/207068/OHS/TZ 831/2026</span><span>na desce do 28. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru dopravy</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru dopravy“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47923" target="_blank" rel="noopener">831_Opatreni_obecne_povahy_-_stanoveni_prechodne_upravy_provozu_v_ul._Kpt._Stranskeho.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47925" data-cat="doprava/uzavírka">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">8. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47925" target="_blank" rel="noopener">832, Opatření obecné povahy - stanovení přechodné úpravy provozu v ul. Konzumní</a></h3>
+<p class="summary">Praha 14 prodloužila platnost značení vyhrazeného parkovacího místa v ulici Konzumní v Hloubětíně do 30. 11. 2028. Opatření nemá zjevný dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/207073/OHS/TZ 832/2026</span><span>na desce do 28. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru dopravy</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru dopravy“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47926" target="_blank" rel="noopener">832_Opatreni_obecne_povahy_-_stanoveni_prechodne_upravy_provozu_v_ul._Konzumni.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsdataprahaeuzdrojurednideska600000323MHMPAWO0A02023MHMP1" data-cat="majetek">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">7. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101SYFM9%230" target="_blank" rel="noopener">pronájem gar. st. č. 9 v budově č. p. 687 ul. Dygrýnova 1, Praha 14 k.ú. Černý Most - 6 měsíců</a></h3>
+<p class="summary">Magistrát zveřejnil pronájem garážového stání č. 9 v Dygrýnově ulici na Černém Mostě na šest měsíců. Pronájem nemá zjevný dopad na Dolní Počernice (posouzeno podle názvu).</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-majetek"/></svg>majetek</span>    </div>
+    <div class="meta">
+      <span>MHMP</span>
+<span class="mono">č. j. MHMP 1245198/2026</span><span>na desce do 23. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Odbor majetkových agend</dd><dt>Proč zachyceno</dt><dd>Černý Most</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol (jen podle názvu)</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101SYFM9%230/6000003%23MHMPAWO0A020%23MHMP101SYFM9/MHMP_1245198_2026.pdf" target="_blank" rel="noopener">MHMP_1245198_2026.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47898" data-cat="životní prostředí/EIA">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">7. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47898" target="_blank" rel="noopener">824, JES - Most v ul. Slévačská, P508, P14, č. 1000193</a></h3>
+<p class="summary">Praha 14 vydala souhlasné jednotné environmentální stanovisko k rekonstrukci mostu P508 ve Slévačské ulici v Hloubětíně s podmínkami pro kácení dvou akátů a náhradní výsadbu čtyř javorů. Záměr neleží v Dolních Počernicích a stanovisko neuvádí přímý dopad na městskou část.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-priroda"/></svg>životní prostředí/EIA</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/206043/OHS/TZ 824/2026</span><span>na desce do 23. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru životního prostředí</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru životního prostředí“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47899" target="_blank" rel="noopener">824_JES_-_Most_v_ul._Slevacska_P508_P14_c._1000193.pdf</a>
+</li>
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47900" target="_blank" rel="noopener">824._situacni_zakres_nahradni_vysadby_Most_Slevacska.pdf</a>
+<span class="muted">(sken bez textu)</span></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-rhmp20262658" data-cat="jiné" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">7. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://praha.eu/archiv-usneseni-rady-hmp" target="_blank" rel="noopener">Usnesení Rady HMP č. 2658/2026: k návrhu na úpravu rozpočtu vlastního hl.m. Prahy na rok 2026 a poskytnutí účelových dotací městským částem hl.m. Prahy obdržených jako výnos daně z hazardních her v období od 1.6.2026 do 30.11.2026</a></h3>
+<p class="summary">Rada HMP souhlasila s plošným rozdělením výnosu daně z technických her mezi městské části. Pro Dolní Počernice návrh počítá se 155 000 Kč: 77 500 Kč na sport a 77 500 Kč na kulturu, školství, zdravotnictví a sociální oblast; návrh má ještě schválit Zastupitelstvo HMP.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-jine"/></svg>jiné</span>    </div>
+    <div class="meta">
+      <span>Rada HMP</span>
+    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Rada hl. m. Prahy – usnesení</dd>
+<dt>Agenda</dt><dd>Usnesení Rady HMP</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice, Běchovice, Štěrboholy, Dubeč</dd><dt>Kontrola vždy</dt><dd>agenda „Usnesení Rady HMP“ (Rada HMP) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-rhmp20262666" data-cat="majetek" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">7. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://praha.eu/archiv-usneseni-rady-hmp" target="_blank" rel="noopener">Usnesení Rady HMP č. 2666/2026: k návrhu na úpravu odpisového plánu hmotného a nehmotného majetku příspěvkových organizací v kap. 0416 na rok 2026</a></h3>
+<p class="summary">Rada HMP schválila plošnou úpravu odpisových plánů příspěvkových organizací na rok 2026. Dětskému domovu v Dolních Počernicích (Národních hrdinů 1) se plán odpisů v hlavní činnosti zvyšuje o 132,3 tis. Kč na 1 136,3 tis. Kč; usnesení městské části neukládá žádný úkol.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-majetek"/></svg>majetek</span>    </div>
+    <div class="meta">
+      <span>Rada HMP</span>
+    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Rada hl. m. Prahy – usnesení</dd>
+<dt>Agenda</dt><dd>Usnesení Rady HMP</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice, ul. Národních hrdinů</dd><dt>Kontrola vždy</dt><dd>agenda „Usnesení Rady HMP“ (Rada HMP) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-rhmp20262668" data-cat="jiné" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">7. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://praha.eu/archiv-usneseni-rady-hmp" target="_blank" rel="noopener">Usnesení Rady HMP č. 2668/2026: k přidělení účelového neinvestičního transferu ze státního rozpočtu na rok 2026 školám a školským zařízením kraje hlavní město Praha</a></h3>
+<p class="summary">Rada HMP schválila plošné neinvestiční transfery na přímé náklady na vzdělávání za listopad 2026. V Dolních Počernicích připadá 3 421 410 Kč na ZŠ Národních hrdinů, 1 302 387 Kč na MŠ DUHA a 4 601 438 Kč na dětský domov.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-jine"/></svg>jiné</span>    </div>
+    <div class="meta">
+      <span>Rada HMP</span>
+    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Rada hl. m. Prahy – usnesení</dd>
+<dt>Agenda</dt><dd>Usnesení Rady HMP</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice, ul. Svatoňovická, Hostavice, Kyje, Černý Most, Horní Počernice, Běchovice, Štěrboholy, Dubeč, ul. Národních hrdinů</dd><dt>Kontrola vždy</dt><dd>agenda „Usnesení Rady HMP“ (Rada HMP) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-rhmp20262707" data-cat="jiné" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">7. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://praha.eu/archiv-usneseni-rady-hmp" target="_blank" rel="noopener">Usnesení Rady HMP č. 2707/2026: k návrhu na úpravu rozpočtu vlastního hl.m. Prahy na rok 2026 a poskytnutí účelových neinvestičních dotací městským částem hl.m. Prahy na zkoušky zvláštní odborné způsobilosti za období 1.7.2026 - 31.10.2026</a></h3>
+<p class="summary">Rada HMP souhlasila s návrhem na poskytnutí neinvestičních dotací městským částem na přípravu a zkoušky zvláštní odborné způsobilosti v celkové výši 1 036 874 Kč. Pro Dolní Počernice je v příloze uvedeno 0 Kč.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-jine"/></svg>jiné</span>    </div>
+    <div class="meta">
+      <span>Rada HMP</span>
+    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Rada hl. m. Prahy – usnesení</dd>
+<dt>Agenda</dt><dd>Usnesení Rady HMP</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice, Běchovice, Štěrboholy, Dubeč</dd><dt>Kontrola vždy</dt><dd>agenda „Usnesení Rady HMP“ (Rada HMP) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsdataprahaeuzdrojurednideska600000323MHMPAWO0A02023MHMP1" data-cat="životní prostředí/EIA">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">4. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101TCC23%230" target="_blank" rel="noopener">Informace o zahájení správního řízení - Mobilní drtič - PV 94 s.r.o.</a></h3>
+<p class="summary">MHMP oznámil zahájení řízení o povolení provozu mobilního drtiče stavebních odpadů společnosti PV 94 s.r.o. na území Prahy. Černý Most je uveden pouze jako sídlo provozovatele; konkrétní místo provozu ani dopad na Dolní Počernice oznámení neuvádí.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-priroda"/></svg>životní prostředí/EIA</span>    </div>
+    <div class="meta">
+      <span>MHMP</span>
+<span class="mono">č. j. MHMP 1210340/2026</span><span>na desce do 21. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Odbor ochrany prostředí</dd><dt>Proč zachyceno</dt><dd>Černý Most</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101TCC23%230/6000003%23MHMPAWO0A020%23MHMP101TCC23/MHMP_1210340_2026.pdf" target="_blank" rel="noopener">MHMP_1210340_2026.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpswwwpocerniceczeDeskaeDeskaDetailjspdetailId235235" data-cat="doprava/uzavírka">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">3. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://www.pocernice.cz/eDeska/eDeskaDetail.jsp?detailId=235235" target="_blank" rel="noopener">OOP-stanovení přechodné úpravy provozu: ZUK-ul. Hřídelecká + ul. Na Pozorce_3.etapy stavby 3295 TV H</a></h3>
+<p class="summary">Praha 20 stanovila přechodné dopravní značení pro výkopové práce v Horních Počernicích od 16. 12. 2026 do 26. 2. 2027; situační výkres vyznačuje uzavírku Hřídelecké včetně křižovatky s ulicí Na Pozorce. Přímý dopad na Dolní Počernice z dokumentu nevyplývá.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>Praha 20</span>
+<span class="mono">č. j. MCP20 053702/2026/OD/DJe</span><span>na desce do 21. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 20 – Horní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení</dd><dt>Kontrola vždy</dt><dd>část příloh bez textové vrstvy (sken) nebo nestažená – prohledáno jen částečně</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://www.pocernice.cz/eDeska/download.jsp?idPriloha=240253" target="_blank" rel="noopener">01_HOPO.pdf</a>
+<span class="muted">(sken bez textu)</span></li>
+          <li><a href="https://www.pocernice.cz/eDeska/download.jsp?idPriloha=240254" target="_blank" rel="noopener">02_HOPO.pdf</a>
+<span class="muted">(sken bez textu)</span></li>
+          <li><a href="https://www.pocernice.cz/eDeska/download.jsp?idPriloha=240255" target="_blank" rel="noopener">2026-051012.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsdataprahaeuzdrojurednideska60000062362313543" data-cat="majetek">
+  <div class="when">
+      <div class="stamp verify"><span class="k">Lhůtu ověřit</span><span>v dokumentu</span></div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">2. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://eud.praha.eu/pub/deska/6000004/4/6000006%236%2313543" target="_blank" rel="noopener">výpůjčka části komunikace parc. č. 928 k.ú. Černý Most dle přílohy</a></h3>
+<p class="summary">Praha oznámila záměr vypůjčit 12,5 m² komunikace v ulici Bobkova (parc. č. 928, k. ú. Černý Most) pro zábor ve prospěch držitele průkazu ZTP nebo ZTP/P. Záměr je v sousedním katastru a nemá zjevný dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-majetek"/></svg>majetek</span>    </div>
+    <div class="meta">
+      <span>MHMP</span>
+<span class="mono">č. j. 9/26/1262/319</span><span>na desce do 17. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>Občané mohou podat písemné připomínky na TSK hl. m. Prahy a.s., Veletržní 
+1623/24, Holešovice,170 00 Praha 7, nejpozději do posledního dne zveřejnění</blockquote></div>
+<div><span class="muted">Jak je odhad spočítán:</span> lhůta je v dokumentu vymezena jinak, než radar umí spočítat</div>        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Technická správa komunikací</dd><dt>Proč zachyceno</dt><dd>Černý Most</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000006%236%2313543/6000006%236%2313483/9261262319.pdf" target="_blank" rel="noopener">příloha 1</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsdataprahaeuzdrojurednideska600000323MHMPAWO0A02023MHMP1" data-cat="životní prostředí/EIA">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">2. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101SHGRI%230" target="_blank" rel="noopener">Informace o vydaném správním aktu-změna povolení provozu, krematorium a zařízení ke spalování těl zvířat, Šimon &amp; Šípek s r.o</a></h3>
+<p class="summary">Magistrát vydal změnu povolení provozu zvířecího krematoria v Běchovicích, která umožňuje doplnit třetí kremační pec. Oznámení neuvádí dopad na Dolní Počernice ani lhůtu k vyjádření.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-priroda"/></svg>životní prostředí/EIA</span>    </div>
+    <div class="meta">
+      <span>MHMP</span>
+<span class="mono">č. j. MHMP 1243958/2026</span><span>na desce do 18. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Odbor ochrany prostředí</dd><dt>Proč zachyceno</dt><dd>Běchovice</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101SHGRI%230/6000003%23MHMPAWO0A020%23MHMP101SHGRI/MHMP_1243958_2026_INFO%2C+Akt.pdf" target="_blank" rel="noopener">MHMP_1243958_2026_INFO, Akt.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47860" data-cat="jiné">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">2. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47860" target="_blank" rel="noopener">816, Informace pro pacienty o změně provozovatele ordinace Magnus Dent s.r.o.</a></h3>
+<p class="summary">Zubní ordinaci ve Sklenské 532 v Kyjích má od 1. 2. 2027 převzít od Magnus Dent s.r.o. společnost THERANOVO s.r.o. se stejným týmem a ordinačními hodinami; změna se přímo netýká území Dolních Počernic. Pacienti, kteří si zvolí jiného poskytovatele, mohou v ordinaci do 31. 1. 2027 požádat o předání zdravotnické dokumentace.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-jine"/></svg>jiné</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/203675/OHS/TZ 816/2026</span><span>na desce do 1. 2. 2027</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Ostatní oznámení došlá na ÚMČ</dd><dt>Kontrola vždy</dt><dd>agenda „Ostatní oznámení došlá na ÚMČ“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol (ze skenu přílohy)</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47861" target="_blank" rel="noopener">img20261202_08541563.pdf</a>
+<span class="muted">(sken bez textu)</span></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47840" data-cat="doprava/uzavírka">
+  <div class="when">
+      <div class="stamp">
+    <span class="k">Lhůta (odhad)</span>
+    <span class="d mono">29. 1. 2027</span>
+    <span class="left" data-deadline="2027-01-29">za 42 dní</span>
+  </div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">30. 11. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47840" target="_blank" rel="noopener">813, Veřejná vyhláška - stanovení místní úpravy provozu v křižovatce ulic Vaňkova x Čertouská</a></h3>
+<p class="summary">Praha 14 navrhuje nové dopravní značení na křižovatce Vaňkova–Čertouská v Hloubětíně, aby zlepšila bezpečnost provozu a pohybu chodců. Z návrhu nevyplývá přímý dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/201887/OHS/TZ 813/2026</span><span>na desce do 18. 1. 2027</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>ve lhůtě do 45 dnů ode 
+dne zveřejnění tohoto návrhu.</blockquote></div>
+<div><span class="muted">Jak je odhad spočítán:</span> vyvěšeno 30. 11. → zveřejněno (doručeno) 15. 12. (15. den) → +45 dní = 29. 1. 2027</div>        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru dopravy</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru dopravy“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47841" target="_blank" rel="noopener">813_Verejna_vyhlaska_-_stanoveni_mistni_upravy_provozu_v_krizovatce_ulic_Vankova_x_Certouska.pdf</a>
+</li>
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47842" target="_blank" rel="noopener">813._DIO_Vankova_x_Certouska_201153.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-rhmp20262619" data-cat="majetek" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">30. 11. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://praha.eu/archiv-usneseni-rady-hmp" target="_blank" rel="noopener">Usnesení Rady HMP č. 2619/2026: k návrhu obecně závazné vyhlášky hlavního města Prahy o aktualizaci cenové mapy stavebních pozemků na území hl.m. Prahy pro rok 2027</a></h3>
+<p class="summary">Rada HMP souhlasila s návrhem celopražské aktualizace cenové mapy stavebních pozemků pro rok 2027 a uložila jeho předložení zastupitelstvu. Dolní Počernice jsou uvedeny v seznamu zahrnutých katastrálních území, text však neuvádí konkrétní změny ocenění zdejších pozemků.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-majetek"/></svg>majetek</span>    </div>
+    <div class="meta">
+      <span>Rada HMP</span>
+    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Rada hl. m. Prahy – usnesení</dd>
+<dt>Agenda</dt><dd>Usnesení Rady HMP</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice, Hostavice, Kyje, Černý Most, Horní Počernice, Běchovice, Štěrboholy, Dubeč, Metropolitní plán</dd><dt>Kontrola vždy</dt><dd>agenda „Usnesení Rady HMP“ (Rada HMP) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-rhmp20262623" data-cat="jiné" data-dp="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">30. 11. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://praha.eu/archiv-usneseni-rady-hmp" target="_blank" rel="noopener">Usnesení Rady HMP č. 2623/2026: k návrhu 5. aktualizace Střednědobého plánu rozvoje sociálních služeb na území hl.m. Prahy na období 2025-2027 (verze 1.5) a vydání Pověření/Dodatků Pověření k poskytování služby obecného hospodářského zájmu</a></h3>
+<p class="summary">Rada HMP souhlasila s návrhem aktualizace plánu sociálních služeb s účinností od 1. 1. 2027 a předloží jej zastupitelstvu ke schválení. V přehledu služeb je uvedeno pracoviště Diakonie ČCE v Dolních Počernicích (domov pro osoby se zdravotním postižením), z dostupného textu ale nevyplývá konkrétní změna pro toto pracoviště.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-jine"/></svg>jiné</span>    </div>
+    <div class="meta">
+      <span>Rada HMP</span>
+    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Rada hl. m. Prahy – usnesení</dd>
+<dt>Agenda</dt><dd>Usnesení Rady HMP</dd><dt>Proč zachyceno</dt><dd>Dolní Počernice, Černý Most, Horní Počernice, Běchovice</dd><dt>Kontrola vždy</dt><dd>agenda „Usnesení Rady HMP“ (Rada HMP) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsdataprahaeuzdrojurednideska600000323MHMPAWO0A02023MHMP1" data-cat="stavba">
+  <div class="when">
+      <div class="stamp soon">
+    <span class="k">Lhůta (odhad)</span>
+    <span class="d mono">23. 12. 2026</span>
+    <span class="left" data-deadline="2026-12-23">za 5 dní</span>
+  </div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">23. 11. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101O8PUH%230" target="_blank" rel="noopener">Povolení stavebního záměru: Domy Bílý vrch - III. etapa, RD 62-72, 83-87, 142-150, Praha, Horní Počernice, Žonglérů</a></h3>
+<p class="summary">MHMP povolil v ulici Žonglérů v Horních Počernicích výstavbu 25 rodinných domů, z nichž jeden zahrnuje prodejnu, v rámci III. etapy projektu Domy Bílý vrch. Rozhodnutí neuvádí přímý dopad na Dolní Počernice ani jejich účast v řízení.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-stavba"/></svg>stavba</span>    </div>
+    <div class="meta">
+      <span>MHMP</span>
+<span class="mono">č. j. MHMP 1106836/2026</span><span>na desce do 9. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>do 15 dnů ode dne jeho 
+oznámení</blockquote></div>
+<div><span class="muted">Jak je odhad spočítán:</span> vyvěšeno 23. 11. → doručeno 8. 12. (15. den) → +15 dní = 23. 12. 2026</div>        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Odbor stavebního řádu</dd><dt>Proč zachyceno</dt><dd>Horní Počernice</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101O8PUH%230/6000003%23MHMPAWO0A020%23MHMP101O8PUH/2026-860673.pdf" target="_blank" rel="noopener">2026-860673.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpswwwpocerniceczeDeskaeDeskaDetailjspdetailId235212" data-cat="doprava/uzavírka">
+  <div class="when">
+      <div class="stamp">
+    <span class="k">Lhůta (odhad)</span>
+    <span class="d mono">28. 12. 2026</span>
+    <span class="left" data-deadline="2026-12-28">za 10 dní</span>
+  </div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">9. 11. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://www.pocernice.cz/eDeska/eDeskaDetail.jsp?detailId=235212" target="_blank" rel="noopener">OOP - návrh místní úpravy provozu: OOP - místní úprava ulic Jeřická a Vysokovská</a></h3>
+<p class="summary">Praha 20 navrhuje v rámci rekonstrukce ulic Jeřická a Vysokovská v Horních Počernicích trvale upravit polohu přechodů pro chodce, dopravní značení a zpomalovací prvky. Z návrhu nevyplývá přímý dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>Praha 20</span>
+<span class="mono">č. j. MCP20 049698/2026/OD/Vrb</span><span>na desce do 10. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>a to ve lhůtě do 30 dnů ode dne zveřejnění tohoto návrhu. Zmeškání úkonu nelze prominout.</blockquote></div>
+<div><span class="muted">Jak je odhad spočítán:</span> vyvěšeno 9. 11. → zveřejněno (doručeno) 24. 11. (15. den) → +30 dní = 24. 12. 2026 (čtvrtek, svátek) → posun na pracovní den 28. 12. 2026</div>        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 20 – Horní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení</dd><dt>Kontrola vždy</dt><dd>část příloh bez textové vrstvy (sken) nebo nestažená – prohledáno jen částečně</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://www.pocernice.cz/eDeska/download.jsp?idPriloha=240217" target="_blank" rel="noopener">Situacni_plan_-_ulice_Jericka_a_Vysokovska.pdf</a>
+<span class="muted">(sken bez textu)</span></li>
+          <li><a href="https://www.pocernice.cz/eDeska/download.jsp?idPriloha=240218" target="_blank" rel="noopener">2026-045690.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpswwwpocerniceczeDeskaeDeskaDetailjspdetailId235209" data-cat="doprava/uzavírka">
+  <div class="when">
+      <div class="stamp hot">
+    <span class="k">Lhůta (odhad)</span>
+    <span class="d mono">21. 12. 2026</span>
+    <span class="left" data-deadline="2026-12-21">za 3 dny</span>
+  </div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">6. 11. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://www.pocernice.cz/eDeska/eDeskaDetail.jsp?detailId=235209" target="_blank" rel="noopener">OOP - místní úprava provozu: OOP - ul. Jeřická (režim parkování)</a></h3>
+<p class="summary">Praha 20 navrhuje vyznačit podélná parkovací stání a upravit zákazy zastavení v Jeřické ulici mezi Chvalkovickou a Vysokovskou v Horních Počernicích. Jde o místní změnu bez zjevného dopadu na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>Praha 20</span>
+<span class="mono">č. j. MCP20 049547/2026/OD/Vrb</span><span>na desce do 7. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>a to ve lhůtě do 30 dnů ode dne zveřejnění tohoto návrhu. Zmeškání úkonu nelze prominout.</blockquote></div>
+<div><span class="muted">Jak je odhad spočítán:</span> vyvěšeno 6. 11. → zveřejněno (doručeno) 21. 11. (15. den) → +30 dní = 21. 12. 2026</div>        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 20 – Horní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení</dd><dt>Kontrola vždy</dt><dd>část příloh bez textové vrstvy (sken) nebo nestažená – prohledáno jen částečně</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://www.pocernice.cz/eDeska/download.jsp?idPriloha=240212" target="_blank" rel="noopener">Situacni_plan_-_ulice_Jericka.pdf</a>
+<span class="muted">(sken bez textu)</span></li>
+          <li><a href="https://www.pocernice.cz/eDeska/download.jsp?idPriloha=240213" target="_blank" rel="noopener">2026-048565.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsedeskapraha14czeDeskaeDeskaDetailjspdetailId47333" data-cat="doprava/uzavírka">
+  <div class="when">
+      <div class="stamp">
+    <span class="k">Lhůta (odhad)</span>
+    <span class="d mono">28. 12. 2026</span>
+    <span class="left" data-deadline="2026-12-28">za 10 dní</span>
+  </div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">26. 10. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://edeska.praha14.cz/eDeska/eDeskaDetail.jsp?detailId=47333" target="_blank" rel="noopener">723, Veřejná vyhláška - návrh opatření obecné povahy - místní úprava provozu v ul. Kukelská x Žárská</a></h3>
+<p class="summary">Praha 14 navrhuje trvalou úpravu dopravního značení a uspořádání křižovatky Kukelská × Žárská v Hloubětíně s cílem zvýšit bezpečnost chodců a zpřehlednit provoz. Z návrhu nevyplývá přímý dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-nízká">nízká relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-doprava"/></svg>doprava/uzavírka</span>    </div>
+    <div class="meta">
+      <span>Praha 14</span>
+<span class="mono">č. j. UMCP14/26/182628/OHS/TZ 723/2026</span><span>na desce do 11. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>a to ve lhůtě do 45 dnů ode 
+dne zveřejnění tohoto návrhu.</blockquote></div>
+<div><span class="muted">Jak je odhad spočítán:</span> vyvěšeno 26. 10. → zveřejněno (doručeno) 10. 11. (15. den) → +45 dní = 25. 12. 2026 (pátek, svátek) → posun na pracovní den 28. 12. 2026</div>        <dl>
+          <dt>Zdroj</dt><dd>MČ Praha 14 – stavební úřad pro Dolní Počernice</dd>
+<dt>Agenda</dt><dd>Oznámení odboru dopravy</dd><dt>Kontrola vždy</dt><dd>agenda „Oznámení odboru dopravy“ (Praha 14) – kontrolovat vždy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47334" target="_blank" rel="noopener">723_Verejna_vyhlaska_-_oznameni_o_navrhu_opatreni_obecne_povahy_-_stanoveni_mistni_upravy_provozu_v_ul._Kukelska_x_Zarska.pdf</a>
+</li>
+          <li><a href="https://edeska.praha14.cz/eDeska/download.jsp?idPriloha=47335" target="_blank" rel="noopener">723_DIO_Kukelska_x_Zarska_167066.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsdataprahaeuzdrojurednideska600000323MHMPAWO0A02023MHMP1" data-cat="stavba" data-new="1">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">17. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><span class="badge">NOVÉ</span><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101WQS48%230" target="_blank" rel="noopener">Umístění stavby: &#34;Rezidence U Rokytky&#34;, na pozemcích v k.ú. Vysočany + povolení kácení dřevin a uložení provedení náhradní výsadby</a></h3>
+<p class="summary">Magistrát po zpětvzetí žádosti zrušil územní rozhodnutí pro Rezidenci u Rokytky ve Vysočanech, včetně povolení kácení a uložené náhradní výsadby, a řízení zastavil. Shoda je jen v názvu záměru; dokument neuvádí žádný dopad na Dolní Počernice.</p>    <div class="tags">
+<span class="tag rel-irelevantní">irelevantní relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-stavba"/></svg>stavba</span>    </div>
+    <div class="meta">
+      <span>MHMP</span>
+<span class="mono">č. j. MHMP 1273884/2026</span><span>na desce do 4. 1. 2027</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Odbor stavebního řádu</dd><dt>Proč zachyceno</dt><dd>Rokytka</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101WQS48%230/6000003%23MHMPAWO0A020%23MHMP101WQS48/2024-1804361.pdf" target="_blank" rel="noopener">2024-1804361.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsdataprahaeuzdrojurednideska600000323MHMPAWO0A02023MHMP1" data-cat="stavba">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">15. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101VWJFR%230" target="_blank" rel="noopener">Žádost o kopie rozhodnutí MHMP STR ve věci odvolání České přístavy, a.s. proti rozhodnutí záměru &#34;Základní škola Jana Vodňanského&#34; a zaslání kopie odvolání</a></h3>
+<p class="summary">MHMP zveřejnil v rámci odpovědi na žádost o informace kopii rozhodnutí o odvolání proti povolení stavby ZŠ Jana Vodňanského v Praze 7–Holešovicích. Magistrát doplnil výrok o povolení kácení a povinnosti náhradní výsadby, ve zbytku povolení potvrdil; záměr se Dolních Počernic netýká.</p>    <div class="tags">
+<span class="tag rel-irelevantní">irelevantní relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-stavba"/></svg>stavba</span>    </div>
+    <div class="meta">
+      <span>MHMP</span>
+<span class="mono">č. j. MHMP 1283048/2026</span><span>na desce do 18. 12. 2032</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Odbor stavebního řádu</dd><dt>Kontrola vždy</dt><dd>část příloh bez textové vrstvy (sken) nebo nestažená – prohledáno jen částečně</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101VWJFR%230/6000003%23MHMPAWO0A020%23MHMP101VWJFR/2025-277833%281%29_anonymizovany.pdf" target="_blank" rel="noopener">2025-277833(1)_anonymizovany.pdf</a>
+</li>
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101VWJFR%230/6000003%23MHMPAWO0A020%23MHMP101W035C/2026-1236725+anonymizovan%C3%BD.pdf" target="_blank" rel="noopener">2026-1236725 anonymizovaný.pdf</a>
+</li>
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101VWJFR%230/6000003%23MHMPAWO0A020%23MHMP101VWJIC/%C4%8Cesk%C3%A9+p%C5%99%C3%ADstavy+-+dopln%C4%9Bn%C3%AD+odvol%C3%A1n%C3%AD.pdf" target="_blank" rel="noopener">České přístavy - doplnění odvolání.pdf</a>
+<span class="muted">(sken bez textu)</span></li>
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101VWJFR%230/6000003%23MHMPAWO0A020%23MHMP101VWJHH/%C4%8Cesk%C3%A9+p%C5%99%C3%ADstavy+-+odvol%C3%A1n%C3%AD.pdf" target="_blank" rel="noopener">České přístavy - odvolání.pdf</a>
+<span class="muted">(sken bez textu)</span></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsdataprahaeuzdrojurednideska600000323MHMPAWO0A02023MHMP1" data-cat="životní prostředí/EIA">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">14. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101VQRO4%230" target="_blank" rel="noopener">VEŘEJNÁ VYHLÁŠKA - zahájení řízení o rozhodování v pochybnostech dle lesního zákona - pozemky hl. m. Prahy v k. ú. Modřany a Hodkovičky</a></h3>
+<p class="summary">MHMP zahájil řízení o tom, zda osm městských pozemků v Modřanech a Hodkovičkách patří mezi pozemky určené k plnění funkcí lesa. Řízení se Dolních Počernic netýká: Černý Most a Štěrboholy jsou uvedeny jen v adresách účastníků, Chlumecká je příjmení.</p>    <div class="tags">
+<span class="tag rel-irelevantní">irelevantní relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-priroda"/></svg>životní prostředí/EIA</span>    </div>
+    <div class="meta">
+      <span>MHMP</span>
+<span class="mono">č. j. MHMP 1283660/2026</span><span>na desce do 30. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Odbor ochrany prostředí</dd><dt>Proč zachyceno</dt><dd>Černý Most, Štěrboholy, Chlumecká</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101VQRO4%230/6000003%23MHMPAWO0A020%23MHMP101VQRO4/MHMP_1283660_2026-VV.pdf" target="_blank" rel="noopener">MHMP_1283660_2026-VV.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsdataprahaeuzdrojurednideska600000323MHMPAWO0A02023MHMP1" data-cat="územní plán">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">11. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101VEU4N%230" target="_blank" rel="noopener">Odpověď na žádost o informace dle zákona č. 106/1999 Sb.-Úplné dopravní studie, aktualizace ETC 2021</a></h3>
+<p class="summary">MHMP v odpovědi na žádost o informace k Metropolitnímu plánu pro Prahu-Sedlec uvedl, že dopravní studie ETC z roku 2021 nebyla pro potřeby plánu aktualizována, doplněna ani nahrazena. Pražský okruh je zmíněn pouze v žádosti v souvislosti s dopravou v Sedlci; dokument se Dolních Počernic netýká.</p>    <div class="tags">
+<span class="tag rel-irelevantní">irelevantní relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-plan"/></svg>územní plán</span>    </div>
+    <div class="meta">
+      <span>MHMP</span>
+<span class="mono">č. j. MHMP 1252007/2026</span><span>na desce do 14. 12. 2032</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Odbor územního rozvoje</dd><dt>Proč zachyceno</dt><dd>D0 / Pražský okruh, Metropolitní plán</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101VEU4N%230/6000003%23MHMPAWO0A020%23MHMP101VEU4N/MHMP_1252007_2026.pdf" target="_blank" rel="noopener">MHMP_1252007_2026.pdf</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsdataprahaeuzdrojurednideska60000062362313603" data-cat="majetek">
+  <div class="when">
+      <div class="stamp verify"><span class="k">Lhůtu ověřit</span><span>v dokumentu</span></div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">8. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://eud.praha.eu/pub/deska/6000004/4/6000006%236%2313603" target="_blank" rel="noopener">pronájem části komunikace parc. č. 225/1 k.ú. Smíchov dle přílohy</a></h3>
+<p class="summary">Praha oznámila záměr pronajmout 30 m² komunikace na Janáčkově nábřeží na Smíchově pro staveniště a jeho ohrazení. Záměr se Dolních Počernic netýká; shodu vyvolala ulice Štěrboholská v adrese sídla budoucího nájemce.</p>    <div class="tags">
+<span class="tag rel-irelevantní">irelevantní relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-majetek"/></svg>majetek</span>    </div>
+    <div class="meta">
+      <span>MHMP</span>
+<span class="mono">č. j. 2/26/1255/411</span><span>na desce do 23. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>nejpozději do posledního dne zveřejnění</blockquote></div>
+<div><span class="muted">Jak je odhad spočítán:</span> lhůta je v dokumentu vymezena jinak, než radar umí spočítat</div>        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Technická správa komunikací</dd><dt>Proč zachyceno</dt><dd>Štěrboholy</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000006%236%2313603/6000006%236%2313543/2261255411.pdf" target="_blank" rel="noopener">příloha 1</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsdataprahaeuzdrojurednideska60000062362313556" data-cat="majetek">
+  <div class="when">
+      <div class="stamp verify"><span class="k">Lhůtu ověřit</span><span>v dokumentu</span></div>
+
+    <div><span class="muted">vyvěšeno</span><br><span class="d">3. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://eud.praha.eu/pub/deska/6000004/4/6000006%236%2313556" target="_blank" rel="noopener">pronájem části komunikace parc. č. 1126 k.ú. Staré Město dle přílohy</a></h3>
+<p class="summary">Hlavní město Praha zveřejnilo záměr pronajmout 14 m² komunikace v ulici Národní na Starém Městě pro stavební kontejner. Běchovice jsou uvedeny pouze jako sídlo budoucího nájemce; záměr se Dolních Počernic netýká.</p>    <div class="tags">
+<span class="tag rel-irelevantní">irelevantní relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-majetek"/></svg>majetek</span>    </div>
+    <div class="meta">
+      <span>MHMP</span>
+<span class="mono">č. j. 2/26/1211/430</span><span>na desce do 18. 12. 2026</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <div><span class="muted">Text lhůty v dokumentu:</span><blockquote>nejpozději do posledního dne zveřejnění</blockquote></div>
+<div><span class="muted">Jak je odhad spočítán:</span> lhůta je v dokumentu vymezena jinak, než radar umí spočítat</div>        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Technická správa komunikací</dd><dt>Proč zachyceno</dt><dd>Běchovice</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000006%236%2313556/6000006%236%2313496/2261211430.pdf" target="_blank" rel="noopener">příloha 1</a>
+</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+<article class="row" id="i-httpsdataprahaeuzdrojurednideska600000323MHMPAWO0A02023MHMP1" data-cat="územní plán">
+  <div class="when">
+    
+    <div><span class="muted">vyvěšeno</span><br><span class="d">1. 12. 2026</span></div>
+  </div>
+  <div class="body">
+    <h3 class="title"><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101E6BBA%230" target="_blank" rel="noopener">Odpověď na žádost o informace dle zákona č. 106/1999 Sb. – změna ÚP SÚ HMP Z 3603/40</a></h3>
+<p class="summary">MHMP poskytl na žádost podle zákona č. 106/1999 Sb. spisovou dokumentaci ke změně územního plánu Z 3603/40; přílohy jsou k nahlédnutí v kanceláři č. 359 ve Škodově paláci. Z dostupného textu nelze určit, zda se změna týká Dolních Počernic, a odpověď neotevírá lhůtu pro připomínky.</p>    <div class="tags">
+<span class="tag rel-irelevantní">irelevantní relevance</span><span class="tag">na vědomí</span><span class="tag plain cat"><svg class="ic" aria-hidden="true"><use href="#ic-plan"/></svg>územní plán</span>    </div>
+    <div class="meta">
+      <span>MHMP</span>
+<span class="mono">č. j. MHMP 962388/2026</span><span>na desce do 4. 12. 2032</span>    </div>
+    <details class="more">
+      <summary>Podrobnosti a přílohy</summary>
+      <div class="inner">
+        <dl>
+          <dt>Zdroj</dt><dd>Magistrát hl. m. Prahy</dd>
+<dt>Agenda</dt><dd>Odbor územního rozvoje</dd><dt>Kontrola vždy</dt><dd>část příloh bez textové vrstvy (sken) nebo nestažená – prohledáno jen částečně</dd><dt>Vyhodnotil</dt><dd>automaticky, model gpt-6.2-sol</dd>        </dl>
+        <ul class="docs">
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101E6BBA%230/6000003%23MHMPAWO0A020%23MHMP101E6BBA/MHMP_962388_2026.pdf" target="_blank" rel="noopener">MHMP_962388_2026.pdf</a>
+</li>
+          <li><a href="https://eud.praha.eu/pub/deska/6000004/4/6000003%23MHMPAWO0A020%23MHMP101E6BBA%230/6000003%23MHMPAWO0A020%23MHMP101S7IYR/p%C5%99%C3%ADloha+ke+106_1999+k+nahl%C3%A9dnut%C3%AD+P%C5%99%C3%ADloha+%C4%8D.+1.pdf" target="_blank" rel="noopener">příloha ke 106_1999 k nahlédnutí Příloha č. 1.docx</a>
+<span class="muted">(sken bez textu)</span></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+  </details>
+
+  <section id="zdroje" class="srclist">
+    <h2>Sledované zdroje <small>16</small></h2>
+    <p class="hint">Radar při každém běhu projde tyto zdroje a vybere položky, které zmiňují Dolní Počernice, sousední katastry, ulice DP nebo hlavní silnice v okolí. U úředních desek čte i text PDF příloh.</p>
+    <h3>Úřední desky</h3>
+    <ul>
+      <li class="">
+        <i aria-hidden="true"></i>
+        <div>
+          <div class="sname"><a href="https://edeska.praha14.cz/eDeska/eDeskaAktualni.jsp" target="_blank" rel="noopener">MČ Praha 14 – stavební úřad pro Dolní Počernice</a></div>
+          <div class="sdesc">Úřední deska Prahy 14, která je stavebním úřadem a dopravním úřadem i pro Dolní Počernice. Výstavba, doprava, životní prostředí a územní plánování se kontrolují vždy, ostatní podle klíčových slov.</div>
+          <div class="meta"><span>otevřená data</span><span>vše aktuálně vyvěšené</span><span class="mono">109 položek</span></div>
+        </div>
+      </li>
+      <li class="">
+        <i aria-hidden="true"></i>
+        <div>
+          <div class="sname"><a href="https://eud.praha.eu/pub/deska/6000004/4" target="_blank" rel="noopener">Magistrát hl. m. Prahy</a></div>
+          <div class="sdesc">Úřední deska Magistrátu: stavební řád (odvolání), územní rozvoj a Metropolitní plán, silniční správní úřad, TSK, majetek.</div>
+          <div class="meta"><span>otevřená data</span><span>posledních 30 dní z archivu</span><span class="mono">872 položek</span></div>
+        </div>
+      </li>
+      <li class="bad">
+        <i aria-hidden="true"></i>
+        <div>
+          <div class="sname"><a href="https://espis.desu.gov.cz/eDeska/eDeskaAktualni.jsp" target="_blank" rel="noopener">Dopravní a energetický stavební úřad</a></div>
+          <div class="sdesc">Stavební úřad pro dálnice, dráhy a energetiku (od 2024). Vede řízení k D0 510/511 (most přes Počernický rybník) a k vysokorychlostní trati RS 1. Celostátní deska, vybírají se jen položky z okolí DP.</div>
+          <div class="meta"><span>otevřená data</span><span>vše aktuálně vyvěšené</span><span class="err">nedostupné od 16. 12. 2026</span></div>
+        </div>
+      </li>
+      <li class="">
+        <i aria-hidden="true"></i>
+        <div>
+          <div class="sname"><a href="https://www.pocernice.cz/eDeska/" target="_blank" rel="noopener">MČ Praha 20 – Horní Počernice</a></div>
+          <div class="sdesc">Úřední deska sousedních Horních Počernic, včetně jejich stavebního a dopravního úřadu (D0, MÚK Horní Počernice).</div>
+          <div class="meta"><span>otevřená data</span><span>vše aktuálně vyvěšené</span><span class="mono">174 položek</span></div>
+        </div>
+      </li>
+      <li class="">
+        <i aria-hidden="true"></i>
+        <div>
+          <div class="sname"><a href="https://md.gov.cz/Ministerstvo/Uredni-deska" target="_blank" rel="noopener">Ministerstvo dopravy</a></div>
+          <div class="sdesc">Úřední deska Ministerstva dopravy: přechodné a místní úpravy provozu na dálnicích D0 a D11. Samotná zmínka D0/D11 nestačí, položka musí zmínit i okolí DP. Opatření, která uvádějí jen kilometry dálnice bez názvů míst, radar nepozná.</div>
+          <div class="meta"><span>otevřená data</span><span>posledních 30 dní z archivu</span><span class="mono">27 položek</span></div>
+        </div>
+      </li>
+      <li class="">
+        <i aria-hidden="true"></i>
+        <div>
+          <div class="sname"><a href="https://edeska.praha21.cz/eDeska/eDeskaAktualni.jsp" target="_blank" rel="noopener">MČ Praha 21 – stavební úřad pro Běchovice</a></div>
+          <div class="sdesc">Úřední deska Prahy 21, stavebního a dopravního úřadu pro Běchovice. RSS vrací jen 25 posledních položek.</div>
+          <div class="meta"><span>RSS + přílohy</span><span>poslední položky kanálu</span><span class="mono">25 položek</span></div>
+        </div>
+      </li>
+      <li class="">
+        <i aria-hidden="true"></i>
+        <div>
+          <div class="sname"><a href="https://www.praha-bechovice.cz/urad/uredni-deska/" target="_blank" rel="noopener">MČ Praha – Běchovice</a></div>
+          <div class="sdesc">Úřední deska sousedních Běchovic (nemá otevřená data, čte se z webu).</div>
+          <div class="meta"><span>čteno z webu</span><span>vše aktuálně vyvěšené</span><span class="mono">6 položek</span></div>
+        </div>
+      </li>
+      <li class="off">
+        <i aria-hidden="true"></i>
+        <div>
+          <div class="sname"><a href="https://www.praha15.cz/uredni-deska" target="_blank" rel="noopener">MČ Praha 15 – stavební úřad pro Štěrboholy a Dubeč</a></div>
+          <div class="sdesc">Úřední deska Prahy 15, stavebního úřadu pro sousední Štěrboholy a Dubeč.</div>
+          <div class="meta"><span>otevřená data</span><span>vše aktuálně vyvěšené</span><span>z cloudových serverů zatím nedostupné – zdroj blokuje přístup z datových center mimo Česko</span></div>
+        </div>
+      </li>
+    </ul>
+    <h3>Usnesení hl. m. Prahy</h3>
+    <ul>
+      <li class="">
+        <i aria-hidden="true"></i>
+        <div>
+          <div class="sname"><a href="https://praha.eu/archiv-usneseni-rady-hmp" target="_blank" rel="noopener">Rada hl. m. Prahy – usnesení</a></div>
+          <div class="sdesc">Usnesení Rady hl. m. Prahy, která zmiňují Dolní Počernice (i jen v textu usnesení): pozemky a majetek v DP, investice města (škola, domov seniorů, technická vybavenost, bytová výstavba), dotace, návrhy vyhlášek.</div>
+          <div class="meta"><span>fulltext na webu + PDF usnesení</span><span>usnesení za 30 dní obsahující „Dolní Počernice“</span><span class="mono">21 položek</span></div>
+        </div>
+      </li>
+      <li class="">
+        <i aria-hidden="true"></i>
+        <div>
+          <div class="sname"><a href="https://praha.eu/schvalena-usneseni" target="_blank" rel="noopener">Zastupitelstvo hl. m. Prahy – usnesení</a></div>
+          <div class="sdesc">Usnesení Zastupitelstva hl. m. Prahy, která zmiňují Dolní Počernice: změny územního plánu, svěření majetku, rozpočet a dotace městským částem.</div>
+          <div class="meta"><span>fulltext na webu + PDF usnesení</span><span>usnesení za 30 dní obsahující „Dolní Počernice“</span><span class="mono">5 položek</span></div>
+        </div>
+      </li>
+    </ul>
+    <h3>Životní prostředí</h3>
+    <ul>
+      <li class="">
+        <i aria-hidden="true"></i>
+        <div>
+          <div class="sname"><a href="https://portal.cenia.cz/eiasea/view/eia100_cr" target="_blank" rel="noopener">IS EIA (CENIA)</a></div>
+          <div class="sdesc">Záměry posuzované z hlediska vlivů na životní prostředí s umístěním v Praze a okolí, změněné za posledních 60 dní. Patří sem i záměry, které posuzuje Ministerstvo životního prostředí (dálnice, vysokorychlostní trať).</div>
+          <div class="meta"><span>čteno z webu</span><span>změny za 60 dní</span><span class="mono">14 položek</span></div>
+        </div>
+      </li>
+    </ul>
+    <h3>Doprava</h3>
+    <ul>
+      <li class="">
+        <i aria-hidden="true"></i>
+        <div>
+          <div class="sname"><a href="https://pid.cz/zmeny/" target="_blank" rel="noopener">PID – plánované výluky</a></div>
+          <div class="sdesc">Plánované výluky a změny tras MHD (Pražská integrovaná doprava). Hledá se v názvu i v seznamu dotčených linek a zastávek.</div>
+          <div class="meta"><span>RSS</span><span>poslední položky kanálu</span><span class="mono">88 položek</span></div>
+        </div>
+      </li>
+      <li class="">
+        <i aria-hidden="true"></i>
+        <div>
+          <div class="sname"><a href="https://www.tsk-praha.cz/" target="_blank" rel="noopener">TSK hl. m. Prahy – zprávy</a></div>
+          <div class="sdesc">Tiskové zprávy Technické správy komunikací: rekonstrukce silnic, uzavírky, dopravní opatření.</div>
+          <div class="meta"><span>RSS</span><span>poslední položky kanálu</span><span class="mono">10 položek</span></div>
+        </div>
+      </li>
+    </ul>
+    <h3>Voda, elektřina, plyn</h3>
+    <ul>
+      <li class="">
+        <i aria-hidden="true"></i>
+        <div>
+          <div class="sname"><a href="https://www.pvk.cz/aktuality/planovane-vyluky/" target="_blank" rel="noopener">Pražské vodovody a kanalizace</a></div>
+          <div class="sdesc">Plánovaná přerušení dodávky vody a další zprávy PVK.</div>
+          <div class="meta"><span>RSS</span><span>poslední položky kanálu</span><span class="mono">15 položek</span></div>
+        </div>
+      </li>
+    </ul>
+    <h3>Zprávy sousedních městských částí</h3>
+    <ul>
+      <li class="">
+        <i aria-hidden="true"></i>
+        <div>
+          <div class="sname"><a href="https://www.pocernice.cz/" target="_blank" rel="noopener">Horní Počernice – aktuality</a></div>
+          <div class="sdesc">Aktuality na webu Horních Počernic: opravy silnic, akce, rozhodnutí rady.</div>
+          <div class="meta"><span>RSS</span><span>poslední položky kanálu</span><span class="mono">20 položek</span></div>
+        </div>
+      </li>
+      <li class="">
+        <i aria-hidden="true"></i>
+        <div>
+          <div class="sname"><a href="https://www.praha-bechovice.cz/" target="_blank" rel="noopener">Běchovice – aktuality</a></div>
+          <div class="sdesc">Aktuality a pozvánky na webu Běchovic.</div>
+          <div class="meta"><span>RSS</span><span>poslední položky kanálu</span><span class="mono">100 položek</span></div>
+        </div>
+      </li>
+    </ul>
+    <h3>Co radar zatím nesleduje</h3>
+    <ul class="notyet">
+      <li><i aria-hidden="true"></i><div><div class="sname"><a href="https://www.predistribuce.cz/cs/distribucni-sit/stav-distribucni-site/" target="_blank" rel="noopener">PREdistribuce – odstávky elektřiny</a></div><div class="sdesc">Odstávky jsou jen v mapové aplikaci bez otevřených dat. Oznámení o přerušení dodávky ale MČ vyvěšují na úřední desky, které radar čte.</div></div></li>
+      <li><i aria-hidden="true"></i><div><div class="sname"><a href="https://www.ppdistribuce.cz/cs/zakaznik/planovane-odstavky" target="_blank" rel="noopener">Pražská plynárenská Distribuce – odstávky plynu</a></div><div class="sdesc">Stránka odstávek se načítá skriptem a nemá strojově čitelný výstup.</div></div></li>
+      <li><i aria-hidden="true"></i><div><div class="sname"><a href="https://operator-ict.gitlab.io/golemio/documentation/en/open-data-api/" target="_blank" rel="noopener">TSK – uzavírky jako data</a></div><div class="sdesc">Datová platforma Golemio vyžaduje registraci a API klíč a datová sada uzavírek TSK zatím není ověřená. Radar zatím čte tiskové zprávy TSK a dopravní opatření z úředních desek.</div></div></li>
+      <li><i aria-hidden="true"></i><div><div class="sname">Facebookové a jiné sociální skupiny</div><div class="sdesc">Skupiny jsou uzavřené, Meta k nim nemá API a automatické stahování porušuje podmínky služby.</div></div></li>
+      <li><i aria-hidden="true"></i><div><div class="sname"><a href="https://praha-dolnipocernice.cz/uredni-deska" target="_blank" rel="noopener">Úřední deska MČ Praha – Dolní Počernice</a></div><div class="sdesc">Vlastní desku, zápisy rady a usnesení zastupitelstva MČ zná, radar hledá podněty zvenčí.</div></div></li>
+      <li><i aria-hidden="true"></i><div><div class="sname"><a href="https://www.rsd.cz/" target="_blank" rel="noopener">Ředitelství silnic a dálnic (ŘSD)</a></div><div class="sdesc">ŘSD je investor, ne úřad. Memoranda, smlouvy a projektovou dokumentaci k D0 posílá MČ přímo, řízení k jeho stavbám vede DESÚ a posuzování vlivů je v IS EIA. Obojí radar čte.</div></div></li>
+      <li><i aria-hidden="true"></i><div><div class="sname"><a href="https://www.spravazeleznic.cz/" target="_blank" rel="noopener">Správa železnic – vysokorychlostní trať RS 1</a></div><div class="sdesc">Správa železnic je investor. Řízení k RS 1 vede DESÚ a posuzování vlivů MŽP v IS EIA, obojí radar čte. Web navíc při automatickém přístupu neprojde ověřením certifikátu.</div></div></li>
+      <li><i aria-hidden="true"></i><div><div class="sname"><a href="https://iprpraha.cz/" target="_blank" rel="noopener">IPR Praha (Rozvojová oblast Dubeč sever a DP, Metropolitní plán)</a></div><div class="sdesc">Na webu jsme nenašli RSS ani jiný strojově čitelný výstup. Formální kroky územního plánování vyvěšuje Magistrát na své desce, kterou radar čte.</div></div></li>
+      <li><i aria-hidden="true"></i><div><div class="sname"><a href="https://www.praha-dubec.cz/" target="_blank" rel="noopener">Úřední deska MČ Praha – Dubeč</a></div><div class="sdesc">Web blokuje automatický přístup ochrannou stránkou. Stavební věci Dubče (stavební úřad Praha 15) a změnu územního plánu Dubeč-sever (Magistrát) radar čte.</div></div></li>
+      <li><i aria-hidden="true"></i><div><div class="sname"><a href="https://www.sterboholy.cz/uredni-deska" target="_blank" rel="noopener">Úřední deska MČ Praha – Štěrboholy</a></div><div class="sdesc">Deska nemá otevřená data a čtení z webu jsme zatím nezkoušeli. Stavební věci Štěrbohol vyvěšuje stavební úřad Praha 15, kterého radar čte.</div></div></li>
+      <li><i aria-hidden="true"></i><div><div class="sname"><a href="https://www.praha22.cz/" target="_blank" rel="noopener">Úřední deska MČ Praha 22</a></div><div class="sdesc">Praha 22 byla stavebním úřadem pro dálnici D0 511, dnes řízení k dálnicím vede DESÚ. Jiný přímý vztah k DP v zápisech rady není.</div></div></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><strong>Za správnost a úplnost informací neručíme.</strong> Přehled je orientační a nenahrazuje úřední desky ani jiné zdroje; rozhodující je vždy text originálního dokumentu.</p>
+    <p>Položky vybírá radar podle názvů katastrů a ulic, včetně textu PDF příloh. Shrnutí a odhady lhůt vytváří automaticky umělá inteligence (OpenAI, model gpt-6.2-sol) a mohou obsahovat chyby. Položky označené „ověřeno člověkem“ někdo zkontroloval a opravil.</p>
+    <p>„Na desce do“ je datum sejmutí z úřední desky, nikoli lhůta k vyjádření. U veřejné vyhlášky se písemnost považuje za doručenou 15. dnem po vyvěšení (§ 25 odst. 2 správního řádu); odhady lhůt z toho vycházejí a konec lhůty o víkendu či ve svátek posouvají na nejbližší pracovní den. Rozhodující je vždy text dokumentu.</p>
+<p>Naskenované přílohy bez textové vrstvy nejde prohledat podle klíčových slov. Týká se to 40 položek z tohoto období, které radar prohledal jen částečně nebo vůbec; 9 z nich jsou mezi zachycenými položkami.</p>    <p>Aktualizováno 18. 12. 2026 11:39, další aktualizace v pondělí 21. 12. ráno. Radar se obnovuje v pondělí, ve středu a v pátek (ve svátek se běh vynechá).</p>
+    <p>Autor: Martin Lízner, <a href="mailto:martin.lizner@gmail.com">martin.lizner@gmail.com</a></p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var body = document.body;
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+
+  function daysText(n) {
+    return n < 0 ? "uplynula před " + (-n) + (n === -1 ? " dnem" : " dny")
+      : n === 0 ? "dnes" : n === 1 ? "zítra" : "za " + n + (n < 5 ? " dny" : " dní");
+  }
+  function parseDay(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+
+  // zbývající dny podle dnešního data čtenáře (stránka mohla být vygenerována dříve)
+  document.querySelectorAll("[data-deadline]").forEach(function (el) {
+    var n = Math.round((parseDay(el.getAttribute("data-deadline")) - today) / 86400000);
+    el.textContent = daysText(n);
+    var st = el.closest(".stamp");
+    if (st) {
+      st.classList.remove("hot", "soon", "past");
+      if (n < 0) st.classList.add("past"); else if (n <= 3) st.classList.add("hot"); else if (n <= 7) st.classList.add("soon");
+    }
+  });
+
+  // zastaralá data: stránka ví, kdy nejpozději měla přijít další aktualizace (přes víkendy a svátky)
+  var gen = new Date(body.getAttribute("data-generated"));
+  var next = new Date(body.getAttribute("data-next-update"));
+  var fresh = document.getElementById("fresh");
+  if (!isNaN(next) && Date.now() > next.getTime()) {
+    document.getElementById("stale").hidden = false;
+    fresh.classList.remove("warn"); fresh.classList.add("bad");
+  }
+  if (!isNaN(gen)) {
+    var g0 = new Date(gen); g0.setHours(0, 0, 0, 0);
+    var dd = Math.round((today - g0) / 86400000);
+    var hm = gen.getHours() + ":" + String(gen.getMinutes()).padStart(2, "0");
+    var when = dd === 0 ? "dnes " + hm : dd === 1 ? "včera " + hm : null;
+    if (when) document.getElementById("fresh-when").textContent = when;
+  }
+
+  // filtry: hledání bez diakritiky, čipy, stav v adrese (#f=new,dp&cat=stavba&q=…)
+  var norm = function (s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
+  var cards = Array.prototype.slice.call(document.querySelectorAll("article.row"));
+  cards.forEach(function (c) { c._t = norm(c.textContent); });
+  var q = document.getElementById("q"), count = document.getElementById("count");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var reset = document.querySelector('.chip[data-f="reset"]');
+  var low = document.getElementById("low");
+  var state = { f: {}, cat: {}, q: "" };
+
+  function readHash() {
+    var h = new URLSearchParams(location.hash.slice(1));
+    (h.get("f") || "").split(",").filter(Boolean).forEach(function (k) { state.f[k] = true; });
+    (h.get("cat") || "").split(",").filter(Boolean).forEach(function (k) { state.cat[k] = true; });
+    state.q = h.get("q") || "";
+  }
+  function writeHash() {
+    var p = new URLSearchParams();
+    var f = Object.keys(state.f).filter(function (k) { return state.f[k]; });
+    var cat = Object.keys(state.cat).filter(function (k) { return state.cat[k]; });
+    if (f.length) p.set("f", f.join(","));
+    if (cat.length) p.set("cat", cat.join(","));
+    if (state.q) p.set("q", state.q);
+    var s = p.toString();
+    history.replaceState(null, "", s ? "#" + s : location.pathname + location.search);
+  }
+  function apply() {
+    var cats = Object.keys(state.cat).filter(function (k) { return state.cat[k]; });
+    var nq = norm(state.q.trim());
+    var active = cats.length || state.f.new || state.f.dp || nq;
+    var shown = 0, lowHit = false;
+    cards.forEach(function (c) {
+      var ok = (!state.f.new || c.dataset.new) && (!state.f.dp || c.dataset.dp)
+        && (!cats.length || cats.indexOf(c.dataset.cat) >= 0) && (!nq || c._t.indexOf(nq) >= 0);
+      c.hidden = !ok;
+      if (ok) { shown++; if (low.contains(c)) lowHit = true; }
+    });
+    chips.forEach(function (b) {
+      if (b.dataset.f && b.dataset.f !== "reset") b.setAttribute("aria-pressed", state.f[b.dataset.f] ? "true" : "false");
+      if (b.dataset.cat) b.setAttribute("aria-pressed", state.cat[b.dataset.cat] ? "true" : "false");
+    });
+    reset.hidden = !active;
+    body.classList.toggle("filtering", !!active);
+    document.querySelectorAll("section.list").forEach(function (s) {
+      var any = s.querySelector("article.row:not([hidden])");
+      var nm = s.querySelector(".nomatch");
+      if (nm) nm.style.display = active && !any ? "block" : "";
+    });
+    if (active && nq && lowHit) low.open = true;
+    count.textContent = active ? "Filtru odpovídá " + shown + " z " + cards.length + " položek." : "";
+  }
+  chips.forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (b.dataset.f === "reset") { state = { f: {}, cat: {}, q: "" }; q.value = ""; }
+      else if (b.dataset.f) state.f[b.dataset.f] = !state.f[b.dataset.f];
+      else if (b.dataset.cat) state.cat[b.dataset.cat] = !state.cat[b.dataset.cat];
+      apply(); writeHash();
+    });
+  });
+  var tmr;
+  q.addEventListener("input", function () {
+    clearTimeout(tmr);
+    tmr = setTimeout(function () { state.q = q.value; apply(); writeHash(); }, 150);
+  });
+  readHash(); q.value = state.q; apply();
+
+  // lhůta do kalendáře (.ics, celodenní událost s připomínkou 2 dny předem)
+  function icsEsc(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+  function fold(line) {
+    var out = [], s = line;
+    while (s.length > 70) { out.push(s.slice(0, 70)); s = " " + s.slice(70); }
+    out.push(s); return out.join("\r\n");
+  }
+  document.querySelectorAll("button.ics").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = b.dataset.date.replace(/-/g, "");
+      var end = parseDay(b.dataset.date); end.setDate(end.getDate() + 1);
+      var e = end.getFullYear() + String(end.getMonth() + 1).padStart(2, "0") + String(end.getDate()).padStart(2, "0");
+      var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+      var desc = "Odhad lhůty z radaru Dolní Počernice – ověřte v originálním dokumentu.\n" + (b.dataset.note ? "„" + b.dataset.note + "“\n" : "") + b.dataset.url;
+      var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Radar Dolni Pocernice//CS", "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT", "UID:" + d + "-" + Math.abs(b.dataset.url.split("").reduce(function (a, ch) { return (a * 31 + ch.charCodeAt(0)) | 0; }, 7)) + "@radar-dolni-pocernice",
+        "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + d, "DTEND;VALUE=DATE:" + e,
+        "SUMMARY:" + icsEsc("Lhůta: " + b.dataset.title), "DESCRIPTION:" + icsEsc(desc), "URL:" + b.dataset.url,
+        "BEGIN:VALARM", "TRIGGER:-P2D", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc("Blíží se lhůta: " + b.dataset.title), "END:VALARM",
+        "END:VEVENT", "END:VCALENDAR"];
+      var blob = new Blob([lines.map(fold).join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "lhuta-" + b.dataset.date + ".ics";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    });
+  });
+
+  // tisk: rozbalit podrobnosti, potom vrátit
+  var opened = [];
+  window.addEventListener("beforeprint", function () {
+    opened = Array.prototype.filter.call(document.querySelectorAll("details"), function (d) { return !d.open; });
+    opened.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); });
+})();
+</script>
+</body>
+</html>
