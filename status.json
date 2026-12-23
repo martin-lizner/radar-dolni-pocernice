@@ -1,0 +1,38 @@
+{
+ "generated": "2026-12-23T12:32:56+01:00",
+ "next_update": "2026-12-28T09:20:00+01:00",
+ "triage": "failed",
+ "models": [
+  "gpt-6.2-sol"
+ ],
+ "sources": {
+  "p14": "ok",
+  "mhmp": "error",
+  "desu": "error",
+  "pid": "ok",
+  "rhmp": "error",
+  "eia": "ok",
+  "p20": "ok",
+  "tsk": "ok",
+  "zhmp": "error",
+  "md": "ok",
+  "p21": "ok",
+  "bechovice": "ok",
+  "p20news": "ok",
+  "bechnews": "ok",
+  "pvk": "ok",
+  "p15": "skipped"
+ },
+ "counts": {
+  "action": 2,
+  "dp": 3,
+  "okoli": 3,
+  "eia": 0,
+  "pending": 2,
+  "low": 45
+ },
+ "banners": [
+  "Nedaří se načíst zdroj: DESÚ (od 16. 12. 2026). Položky z něj mohou chybět.",
+  "Automatické vyhodnocení se při posledním běhu nepodařilo. Nové položky (2) jsou zatím bez shrnutí v sekci „Čeká na vyhodnocení“ a doplní se při příštím běhu."
+ ]
+}
